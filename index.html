@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className+=" js";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hesham Designer — مصمم جرافيك</title>
 <meta name="description" content="هشام — مصمم جرافيك مصري. بوسترات وإعلانات للمدرسين والدكاترة بتصميم سينمائي.">
@@ -41,6 +42,10 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero wrap">
+    <div class="hero__ghost-wrap" aria-hidden="true">
+      <span class="hero__ghost" id="heroGhost">PORTFOLIO</span>
+    </div>
+    <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
     <div class="hero__text">
       <div class="hero__kicker">
         <b>Graphic Designer</b>
@@ -49,8 +54,8 @@
       </div>
 
       <h1>
-        <span class="line"><span>Hesham</span></span>
-        <span class="line"><span class="l2">Designer</span></span>
+        <span class="line"><span class="word"><b style="--i:0">H</b><b style="--i:1">e</b><b style="--i:2">s</b><b style="--i:3">h</b><b style="--i:4">a</b><b style="--i:5">m</b></span></span>
+        <span class="line"><span class="word l2"><b style="--i:0">D</b><b style="--i:1">e</b><b style="--i:2">s</b><b style="--i:3">i</b><b style="--i:4">g</b><b style="--i:5">n</b><b style="--i:6">e</b><b style="--i:7">r</b></span></span>
       </h1>
 
       <p class="hero__lead">بوسترات وإعلانات للمدرسين والدكاترة، بتصميم سينمائي يوقّف السكرول ويخلّي درسك يبان.</p>
@@ -94,9 +99,17 @@
 
   <!-- ============ MARQUEE ============ -->
   <div class="marquee" aria-hidden="true">
-    <div class="marquee__track" id="marqueeTrack">
-      <span>Poster Design <b>✦</b> Key Visuals <b>✦</b> Social Media <b>✦</b> Branding <b>✦</b> Print <b>✦</b></span>
-      <span>Poster Design <b>✦</b> Key Visuals <b>✦</b> Social Media <b>✦</b> Branding <b>✦</b> Print <b>✦</b></span>
+    <div class="marquee__row">
+      <div class="marquee__track" id="marqueeTrack">
+        <span>Poster Design <b>✦</b> Key Visuals <b>✦</b> Social Media <b>✦</b> Branding <b>✦</b> Print <b>✦</b></span>
+        <span>Poster Design <b>✦</b> Key Visuals <b>✦</b> Social Media <b>✦</b> Branding <b>✦</b> Print <b>✦</b></span>
+      </div>
+    </div>
+    <div class="marquee__row marquee__row--alt">
+      <div class="marquee__track marquee__track--rev">
+        <span>Poster Design <b>✦</b> Key Visuals <b>✦</b> Social Media <b>✦</b> Branding <b>✦</b> Print <b>✦</b></span>
+        <span>Poster Design <b>✦</b> Key Visuals <b>✦</b> Social Media <b>✦</b> Branding <b>✦</b> Print <b>✦</b></span>
+      </div>
     </div>
   </div>
 
