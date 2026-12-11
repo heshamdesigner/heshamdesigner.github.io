@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — Hesham Designer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2f2f'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar__brand">
+    <span class="bar__mark">H</span>
+    <div>
+      <b>لوحة التحكم</b>
+      <span>Hesham Designer</span>
+    </div>
+  </div>
+  <div class="bar__right">
+    <a class="bar__site" id="viewSite" href="https://heshamdesigner.github.io/" target="_blank" rel="noopener">افتح الموقع ↗</a>
+    <button class="btn btn--ghost" id="signOut" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<!-- ============ LOGIN ============ -->
+<section class="gate" id="gate">
+  <div class="gate__card">
+    <span class="eyebrow">الدخول</span>
+    <h1>ادخل بحساب جت هاب بتاعك</h1>
+    <p class="gate__lead">دوسة واحدة، وبعدها هيظهرلك كود قصير بتكتبه في جت هاب وتوافق. مفيش باسورد ولا توكن بتنسخه، ومفيش حاجة بتعدي على حد غير جت هاب.</p>
+
+    <div class="gate__actions">
+      <button class="btn btn--solid" id="startFlow" type="button">دخول بجت هاب</button>
+      <span class="hint">بتدخل مرة واحدة، وبعدها المتصفح بيفضل فاكرك لحد ما تدوس خروج.</span>
+    </div>
+
+    <div class="device" id="device" hidden>
+      <span class="device__label">الكود بتاعك</span>
+      <div class="device__code" id="deviceCode" dir="ltr">--------</div>
+      <button class="btn btn--ghost btn--sm" id="copyCode" type="button">انسخ الكود</button>
+      <ol class="steps steps--tight">
+        <li><b>دوس الزرار اللي تحت</b><span>هيفتح صفحة جت هاب في تاب جديد</span></li>
+        <li><b>الصق الكود واضغط Continue</b><span>وبعدها اضغط Authorize</span></li>
+        <li><b>ارجع هنا</b><span>الصفحة هتدخل لوحدها أول ما توافق</span></li>
+      </ol>
+      <div class="gate__actions">
+        <a class="btn btn--solid" id="openDevice" href="https://github.com/login/device" target="_blank" rel="noopener">افتح صفحة الموافقة ↗</a>
+        <button class="btn btn--ghost btn--sm" id="cancelFlow" type="button">إلغاء</button>
+      </div>
+      <div class="device__state" id="deviceState">مستني موافقتك…</div>
+    </div>
+
+    <div class="msg" id="gateMsg" hidden></div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<main class="app" id="app" hidden>
+
+  <div class="app__head">
+    <div>
+      <h1>محتوى الموقع</h1>
+      <p>أي حاجة تعدّلها هنا، دوس <b>حفظ ونشر</b> وبتظهر على الموقع في خلال دقيقة.</p>
+    </div>
+    <div class="app__status" id="status" hidden></div>
+  </div>
+
+  <!-- عام -->
+  <section class="card">
+    <h2>عام</h2>
+    <div class="grid2">
+      <label class="field"><span>عنوان الصفحة (اللي بيظهر في تاب المتصفح)</span><input data-k="site.title"></label>
+      <label class="field"><span>وصف الصفحة (للسيرش والمشاركة)</span><input data-k="site.description"></label>
+    </div>
+  </section>
+
+  <!-- الواجهة -->
+  <section class="card">
+    <h2>أول الصفحة</h2>
+    <div class="grid2">
+      <label class="field"><span>الاسم — السطر الأول</span><input data-k="hero.name1" dir="ltr"></label>
+      <label class="field"><span>الاسم — السطر التاني</span><input data-k="hero.name2" dir="ltr"></label>
+      <label class="field"><span>السطر الإنجليزي الصغير</span><input data-k="hero.kickerEn" dir="ltr"></label>
+      <label class="field"><span>السطر العربي الصغير</span><input data-k="hero.kickerAr"></label>
+      <label class="field"><span>الكلمة الكبيرة اللي ورا الاسم</span><input data-k="hero.ghost" dir="ltr"></label>
+      <label class="field"><span>زرار أول</span><input data-k="hero.ctaPrimary"></label>
+      <label class="field"><span>زرار تاني</span><input data-k="hero.ctaSecondary"></label>
+    </div>
+    <label class="field"><span>الجملة اللي تحت الاسم</span><textarea data-k="hero.lead" rows="2"></textarea></label>
+  </section>
+
+  <!-- الشريط المتحرك -->
+  <section class="card">
+    <h2>الشريط المتحرك</h2>
+    <p class="card__hint">الكلمات اللي بتتحرك في الشريط اللي تحت أول الصفحة.</p>
+    <div class="chips" id="marqueeList"></div>
+    <button class="btn btn--ghost btn--sm" id="addMarquee" type="button">+ كلمة</button>
+  </section>
+
+  <!-- الأعمال -->
+  <section class="card">
+    <h2>الأعمال</h2>
+    <div class="grid3">
+      <label class="field"><span>السطر الإنجليزي الصغير</span><input data-k="works.eyebrow"><em>اكتب {{count}} مكان الرقم وهو بيتحسب لوحده</em></label>
+      <label class="field"><span>العنوان</span><input data-k="works.heading"></label>
+      <label class="field"><span>الجملة تحت العنوان</span><input data-k="works.intro"></label>
+    </div>
+    <div class="works" id="worksList"></div>
+    <button class="btn btn--ghost" id="addWork" type="button">+ ضيف عمل جديد</button>
+  </section>
+
+  <!-- الخدمات -->
+  <section class="card">
+    <h2>الخدمات</h2>
+    <div class="grid3">
+      <label class="field"><span>السطر الإنجليزي الصغير</span><input data-k="services.eyebrow" dir="ltr"></label>
+      <label class="field"><span>العنوان</span><input data-k="services.heading"></label>
+      <label class="field"><span>الجملة تحت العنوان</span><input data-k="services.intro"></label>
+    </div>
+    <div class="works" id="servicesList"></div>
+    <button class="btn btn--ghost" id="addService" type="button">+ ضيف خدمة</button>
+  </section>
+
+  <!-- عني -->
+  <section class="card">
+    <h2>عني</h2>
+    <div class="grid2">
+      <label class="field"><span>السطر الإنجليزي الصغير</span><input data-k="about.eyebrow" dir="ltr"></label>
+      <label class="field"><span>العنوان</span><input data-k="about.heading"></label>
+    </div>
+    <div id="aboutParas" class="stack"></div>
+    <button class="btn btn--ghost btn--sm" id="addPara" type="button">+ فقرة</button>
+    <h3 class="sub">الأدوات</h3>
+    <label class="field"><span>عنوان القايمة</span><input data-k="about.toolsHeading" dir="ltr"></label>
+    <div id="toolsList" class="stack"></div>
+    <button class="btn btn--ghost btn--sm" id="addTool" type="button">+ أداة</button>
+  </section>
+
+  <!-- التواصل -->
+  <section class="card">
+    <h2>التواصل</h2>
+    <div class="grid2">
+      <label class="field"><span>السطر الإنجليزي الصغير</span><input data-k="contact.eyebrow" dir="ltr"></label>
+      <label class="field"><span>العنوان</span><input data-k="contact.heading"></label>
+    </div>
+    <label class="field"><span>الجملة تحت العنوان</span><textarea data-k="contact.lead" rows="2"></textarea></label>
+    <div class="grid3">
+      <label class="field"><span>الرقم زي ما بيظهر</span><input data-k="contact.phoneDisplay" dir="ltr"></label>
+      <label class="field"><span>الرقم للاتصال (بالكود الدولي من غير +)</span><input data-k="contact.phoneDigits" dir="ltr"><em>مثال: 201121210304</em></label>
+      <label class="field"><span>رسالة الواتساب الجاهزة</span><input data-k="contact.whatsappMessage"></label>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <section class="card">
+    <h2>آخر الصفحة</h2>
+    <div class="grid2">
+      <label class="field"><span>الاسم</span><input data-k="footer.name" dir="ltr"></label>
+      <label class="field"><span>الوصف</span><input data-k="footer.role"></label>
+    </div>
+  </section>
+
+  <div class="savebar">
+    <span class="savebar__state" id="saveState">مفيش تغييرات</span>
+    <div class="savebar__actions">
+      <button class="btn btn--ghost" id="reload" type="button">رجّع آخر نسخة</button>
+      <button class="btn btn--solid" id="save" type="button">حفظ ونشر</button>
+    </div>
+  </div>
+
+  <div class="msg" id="appMsg" hidden></div>
+</main>
+
+<script src="config.js"></script>
+<script src="render.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
