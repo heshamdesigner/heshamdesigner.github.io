@@ -38,8 +38,6 @@
     root.innerHTML = '<h1>المشروع مش موجود</h1>' +
       '<p class="proj__missing" style="margin-top:14px">' + esc(msg) + '</p>' +
       '<p style="margin-top:22px"><a class="btn btn--solid" href="index.html#work">ارجع للأعمال</a></p>';
-    var ld = document.getElementById('loader');
-    if (ld) ld.remove();
   }
 
   function pending(text) {
@@ -143,8 +141,6 @@
     metaSet('meta[name="twitter:title"]', item.title + ' — Hesham Designer');
     metaSet('meta[name="twitter:description"]', desc);
 
-    var fab = document.getElementById('waFab');
-    if (fab) fab.setAttribute('href', waUrl(contact.phoneDigits, contact.whatsappMessage));
     var ph = document.getElementById('projPhone');
     if (ph && contact.phoneDigits) ph.setAttribute('href', 'tel:+' + String(contact.phoneDigits).replace(/\D/g, ''));
     var pht = document.getElementById('projPhoneText');
@@ -153,26 +149,6 @@
     console.error('[project] ' + (err && err.message || err));
     notFound('حصلت مشكلة في تحميل بيانات المشروع. جرب تحدّث الصفحة.');
   });
-
-  /* the opening screen is only ever a blink here */
-  (function () {
-    var ld = document.getElementById('loader');
-    if (!ld) return;
-    var start = (window.performance && performance.now) ? performance.now() : Date.now();
-    var drop = function () {
-      var now = (window.performance && performance.now) ? performance.now() : Date.now();
-      var left = 180 - (now - start);
-      var go = function () {
-        ld.style.opacity = '0';
-        ld.style.visibility = 'hidden';
-        window.setTimeout(function () { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 320);
-      };
-      if (left > 0) window.setTimeout(go, left); else go();
-    };
-    if (document.readyState === 'complete') drop();
-    else window.addEventListener('load', drop);
-    window.setTimeout(drop, 950);
-  })();
 
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());

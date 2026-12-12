@@ -25,11 +25,19 @@
 <meta name="twitter:image" content="https://heshamdesigner.github.io/assets/img/og.jpg">
 <meta name="twitter:image:alt" content="Hesham Designer — مصمم جرافيك">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2f2f'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<style>/* critical: the opening screen must never sit in the page flow, even before the stylesheet lands */
+.loader{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:#08080a;pointer-events:none}
+html.js .loader{display:grid}
+html.no-loader .loader{display:none}
+.loader__mark{display:grid;justify-items:center;gap:16px}
+.loader__h{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;background:#ff2f2f;color:#fff;font-weight:900;font-size:29px;line-height:1}
+.loader__bar{position:relative;width:58px;height:2px;background:rgba(255,255,255,.12)}
+</style>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<div class="loader" id="loader" aria-hidden="true">
+<div class="loader" id="loader" aria-hidden="true" hidden>
   <div class="loader__mark">
     <span class="loader__h">H</span>
     <span class="loader__bar"></span>
@@ -298,9 +306,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<a class="wa-fab" id="waFab" href="{{WA_URL}}" target="_blank" rel="noopener" aria-label="كلمني على واتساب">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.7 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.6 1.4c.1.2 0 .4-.1.6l-.5.5c-.1.2-.2.3 0 .6a6 6 0 0 0 2.7 2.3c.3.1.5.1.6 0l.6-.6c.2-.2.3-.2.6-.1l1.4.7c.3.1.4.3.4.5v.5c0 .4-.3 1-.7 1.2-.5.3-1.3.5-2.4.2a10 10 0 0 1-4.9-3.9c-.6-.9-1-1.9-1-2.7 0-.7.2-1.2.4-1.4Z"/></svg>
-</a>
 
 <script src="assets/js/main.js"></script>
 </body>
