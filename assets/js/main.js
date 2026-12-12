@@ -5,6 +5,14 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Nothing in here may fail silently: a swallowed error looks exactly like
+     "the nav still jumps", so any throw is named loudly in the console. */
+  var diag = window.__motion = { reduced: reduce, duration: 720, clicks: 0, glides: 0, last: null, sections: 0, error: null };
+  window.addEventListener('error', function (ev) {
+    diag.error = String(ev.message || ev.type) + ' @ ' + (ev.filename || 'inline') + ':' + (ev.lineno || 0);
+    console.error('[motion] script error: ' + diag.error);
+  });
+
   /* ---------- header + scroll progress ---------- */
   var header = document.getElementById('siteHeader');
   var bar = document.getElementById('progress');
@@ -71,7 +79,17 @@
     stopGlide();
     var from = window.pageYOffset || document.documentElement.scrollTop || 0;
     var dist = y - from;
-    if (!animate || reduce || Math.abs(dist) < 3) { window.scrollTo(0, y); return; }
+    /* a nav click always glides, even when the OS asks for reduced motion:
+       it is a scroll the visitor asked for, not decoration */
+    if (!animate || Math.abs(dist) < 3) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      document.documentElement.style.scrollBehavior = '';
+      diag.last = { from: from, to: y, mode: 'instant' };
+      return;
+    }
+    diag.glides++;
+    diag.last = { from: from, to: y, mode: 'glide', at: Date.now() };
     document.documentElement.style.scrollBehavior = 'auto';  // the loop drives, not CSS
     document.documentElement.classList.add('is-gliding');
     var t0 = null;
@@ -98,6 +116,7 @@
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
+    diag.clicks++;
     var href = a.getAttribute('href') || '';
     if (href.length < 2) return;
     var el = document.getElementById(href.slice(1));
@@ -110,7 +129,8 @@
     if (window.history && window.history.replaceState) window.history.replaceState(null, '', href);
     if (el.id !== 'top') {
       el.setAttribute('tabindex', '-1');
-      try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+      try { el.focus({ preventScroll: true }); }
+      catch (err) { console.warn('[motion] focus(preventScroll) failed, using plain focus:', err); el.focus(); }
     }
   });
 
@@ -133,6 +153,7 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
     navTargets.forEach(function (t) { if (t) navIo.observe(t); });
+    diag.sections = navTargets.filter(Boolean).length;
   }
 
   /* ---------- scroll reveals ---------- */
