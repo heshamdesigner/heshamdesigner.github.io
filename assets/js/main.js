@@ -468,6 +468,159 @@
     }
   }, 2600);
 
+  /* ---------- ambient decoration: animate only what is on screen ---------- */
+  var fxLayers = [].slice.call(document.querySelectorAll('.section-fx'));
+  if (fxLayers.length && 'IntersectionObserver' in window) {
+    var fxIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        en.target.classList.toggle('is-paused', !en.isIntersecting);
+      });
+    }, { rootMargin: '140px 0px' });
+    fxLayers.forEach(function (el) { fxIo.observe(el); });
+  }
+  document.addEventListener('visibilitychange', function () {
+    document.body.classList.toggle('is-hidden', document.hidden);
+  });
+
+  /* ---------- the Quran disc: a random surah, from a random place ---------- */
+  var disc = document.getElementById('quranDisc');
+  if (disc) {
+    var QURAN_SERVER = 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/';
+    var QURAN_NAMES = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+
+    var discTitle = document.getElementById('quranTitle');
+    var discSub = document.getElementById('quranSub');
+    var iconPlay = document.getElementById('discPlay');
+    var iconStop = document.getElementById('discStop');
+
+    var audio = new Audio();
+    audio.preload = 'metadata';   // enough to learn the length, no wasted bytes
+    var qState = 'idle';          // idle | loading | playing | error
+    var qLast = 0, qTimer = null, qWantSeek = false;
+    var qSurah = 0, qName = '', qSrc = '';
+
+    /* same idea as __motion: if it ever misbehaves, one line in the console
+       says exactly where it stopped instead of a button that does nothing */
+    var qDiag = window.__quran = { starts: 0, error: '', offset: 0 };
+    Object.defineProperties(qDiag, {
+      state: { get: function () { return qState; }, enumerable: true },
+      surah: { get: function () { return qSurah; }, enumerable: true },
+      name: { get: function () { return qName; }, enumerable: true },
+      src: { get: function () { return qSrc; }, enumerable: true },
+      duration: { get: function () { return audio.duration; }, enumerable: true },
+      currentTime: { get: function () { return audio.currentTime; }, enumerable: true }
+    });
+
+    function pad3(n) { return ('00' + n).slice(-3); }
+
+    function paint() {
+      var busy = qState === 'playing' || qState === 'loading';
+      disc.classList.toggle('is-playing', qState === 'playing');
+      disc.classList.toggle('is-loading', qState === 'loading');
+      disc.setAttribute('aria-pressed', busy ? 'true' : 'false');
+      disc.setAttribute('aria-label', busy
+        ? 'اقفل التلاوة'
+        : 'شغّل تلاوة عشوائية بصوت الشيخ ياسر الدوسري');
+      if (iconPlay && iconStop) {
+        iconPlay.style.display = busy ? 'none' : '';
+        iconStop.style.display = busy ? '' : 'none';
+      }
+    }
+
+    function say(title, sub) {
+      if (discTitle && title) discTitle.textContent = title;
+      if (discSub && sub) discSub.textContent = sub;
+    }
+
+    function clearTimer() {
+      if (qTimer) { clearTimeout(qTimer); qTimer = null; }
+    }
+
+    function unload() {
+      clearTimer();
+      qWantSeek = false;
+      try { audio.pause(); } catch (err) { /* nothing to pause */ }
+      audio.removeAttribute('src');
+      try { audio.load(); } catch (err) { /* some browsers skip this */ }
+    }
+
+    function fail(reason) {
+      unload();
+      qState = 'error';
+      qDiag.error = reason;
+      paint();
+      say('سورة ' + qName, 'مش قادر أجيب الصوت، جرب تاني');
+      console.warn('[quran] ' + reason + ' — ' + qSrc);
+    }
+
+    function stop(sub) {
+      unload();
+      qState = 'idle';
+      paint();
+      say(qName ? 'سورة ' + qName : 'قرآن · تشغيل عشوائي', sub || 'اضغط لسورة تانية');
+    }
+
+    function start() {
+      var n = 1 + Math.floor(Math.random() * QURAN_NAMES.length);
+      if (n === qLast) n = (n % QURAN_NAMES.length) + 1;
+      qLast = n;
+      qSurah = n;
+      qName = QURAN_NAMES[n - 1];
+      qSrc = QURAN_SERVER + pad3(n) + '.mp3';
+      qDiag.starts++;
+      qDiag.error = '';
+      qDiag.offset = 0;
+      qWantSeek = true;
+      qState = 'loading';
+      paint();
+      say('سورة ' + qName, 'بجيب الصوت…');
+      clearTimer();
+      qTimer = setTimeout(function () {
+        if (qState === 'loading') fail('التسجيل اتأخر في الرد');
+      }, 14000);
+      audio.src = qSrc;
+      try { audio.load(); } catch (err) { /* the src assignment is enough on some browsers */ }
+    }
+
+    audio.addEventListener('loadedmetadata', function () {
+      if (!qWantSeek) return;
+      qWantSeek = false;
+      var d = audio.duration;
+      /* start somewhere in the middle of the surah, never at the very top */
+      var at = 0;
+      if (isFinite(d) && d > 20) at = d * (0.2 + Math.random() * 0.6);
+      else if (isFinite(d) && d > 4) at = d * 0.4;
+      if (at > 0) {
+        try { audio.currentTime = at; } catch (err) { console.warn('[quran] seek failed:', err); }
+      }
+      qDiag.offset = Math.round(at * 10) / 10;
+      var p = audio.play();
+      if (p && p.catch) {
+        p.catch(function (err) { fail('المتصفح رفض التشغيل: ' + (err && err.name || err)); });
+      }
+    });
+
+    audio.addEventListener('playing', function () {
+      clearTimer();
+      qState = 'playing';
+      paint();
+      say('سورة ' + qName, 'شغال · اضغط عشان تقف');
+    });
+
+    audio.addEventListener('error', function () {
+      if (qState === 'loading' || qState === 'playing') fail('مصدر الصوت مش راضي يفتح');
+    });
+
+    audio.addEventListener('ended', function () {
+      stop('خلصت · اضغط لسورة تانية');
+    });
+
+    disc.addEventListener('click', function () {
+      if (qState === 'playing' || qState === 'loading') stop('واقف · اضغط لسورة تانية');
+      else start();
+    });
+  }
+
   /* ---------- year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
