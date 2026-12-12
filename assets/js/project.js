@@ -141,6 +141,8 @@
     metaSet('meta[name="twitter:title"]', item.title + ' — Hesham Designer');
     metaSet('meta[name="twitter:description"]', desc);
 
+    var fab = document.getElementById('waFab');
+    if (fab) fab.setAttribute('href', waUrl(contact.phoneDigits, contact.whatsappMessage));
     var ph = document.getElementById('projPhone');
     if (ph && contact.phoneDigits) ph.setAttribute('href', 'tel:+' + String(contact.phoneDigits).replace(/\D/g, ''));
     var pht = document.getElementById('projPhoneText');

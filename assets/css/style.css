@@ -825,6 +825,28 @@ html.no-loader .loader{display:none}
 @keyframes loaderBar{to{transform:scaleX(1)}}
 @keyframes loaderClear{to{opacity:0;visibility:hidden}}
 
+/* ============================================================
+   WhatsApp, always one tap away
+   ============================================================ */
+.wa-fab{
+  position:fixed;z-index:76;
+  left:clamp(14px,3vw,26px);
+  bottom:calc(clamp(14px,3vw,26px) + env(safe-area-inset-bottom,0px));
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(12,12,15,.86);
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .35s var(--ease),border-color .3s,background .3s,color .3s;
+}
+.wa-fab svg{width:23px;height:23px}
+.wa-fab:hover{transform:translateY(-2px);border-color:rgba(255,47,47,.65);background:rgba(255,47,47,.1);color:#fff}
+.wa-fab:active{transform:scale(.96)}
+@media (max-width:760px){
+  .wa-fab{width:46px;height:46px}
+  .wa-fab svg{width:21px;height:21px}
+}
 @media (prefers-reduced-motion:reduce){
   .loader{display:none !important}
 }
