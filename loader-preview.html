@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>شاشات التحميل — Hesham Designer</title>
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2f2f'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Alexandria';src:url('assets/fonts/alexandria-latin.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Alexandria';src:url('assets/fonts/alexandria-arabic.woff2') format('woff2');font-weight:200 900;font-display:swap}
+:root{--bg:#08080a;--ink:#f6f4f1;--muted:#9a9490;--red:#ff2f2f;--line:rgba(246,244,241,.14);--line-strong:rgba(246,244,241,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:'Alexandria','SF Arabic','Segoe UI',Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand__mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900;font-size:17px;line-height:1}
+.brand__name{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;direction:ltr}
+.back{font-size:13px;color:var(--muted);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.back:hover{color:var(--ink);border-color:var(--line-strong)}
+main{width:min(760px,100%);margin:0 auto;padding:clamp(28px,6vw,64px) clamp(16px,4vw,40px) 64px;display:flex;flex-direction:column;gap:clamp(18px,3vw,28px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);direction:ltr}
+.eyebrow i{width:30px;height:1px;background:var(--line-strong);display:block}
+h1{font-size:clamp(26px,4.6vw,44px);line-height:1.2;font-weight:900;letter-spacing:-.01em}
+.lead{color:#d8d3cf;font-size:clamp(14px,1.6vw,17px);line-height:1.8;max-width:52ch}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.demo{
+  display:flex;align-items:center;gap:16px;text-align:right;width:100%;
+  padding:18px 20px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(246,244,241,.02);color:var(--ink);cursor:pointer;
+  font-family:inherit;transition:border-color .3s,background .3s,transform .3s;
+}
+.demo:hover{border-color:rgba(255,47,47,.55);background:rgba(255,47,47,.05)}
+.demo:active{transform:scale(.995)}
+.demo:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.demo__n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900;font-size:14px}
+.demo__t{display:flex;flex-direction:column;gap:4px;flex:1}
+.demo__t b{font-size:clamp(14px,1.7vw,17px);font-weight:700}
+.demo__t span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.demo__go{flex:none;font-size:12px;color:var(--muted);letter-spacing:.14em;direction:ltr}
+.status{min-height:22px;font-size:13px;color:var(--muted)}
+.status b{color:var(--ink);font-weight:700}
+.note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);padding-top:16px}
+
+/* ---------- full screen demos (all under a second) ---------- */
+.ov{
+  position:fixed;inset:0;z-index:9999;background:var(--bg);
+  display:grid;place-items:center;
+  transition:opacity .18s ease;
+}
+.ov.is-out{opacity:0}
+
+/* 1 — the H drawn by a thin red line */
+.hstroke{width:min(190px,46vw);height:auto;overflow:visible}
+.hstroke path{
+  fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:square;
+  stroke-dasharray:120;stroke-dashoffset:120;
+  animation:hdraw .34s cubic-bezier(.6,0,.35,1) forwards;
+}
+.hstroke .v2{animation-delay:.17s}
+.hstroke .bar{stroke-dasharray:54;stroke-dashoffset:54;animation-delay:.34s}
+@keyframes hdraw{to{stroke-dashoffset:0}}
+
+/* 2 — the counter */
+.count{
+  font-size:clamp(110px,26vw,260px);font-weight:900;line-height:.9;letter-spacing:-.04em;
+  direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink);
+  display:flex;align-items:baseline;gap:6px;
+}
+.count small{font-size:.18em;font-weight:700;color:var(--red);letter-spacing:0}
+
+/* 3 — the name rising, then a thin red bar across */
+.rise{display:grid;justify-items:center;gap:18px;width:100%;padding-inline:clamp(16px,6vw,60px)}
+.rise__mask{overflow:hidden;width:100%;display:grid;justify-items:center}
+.rise__name{
+  display:block;font-size:clamp(24px,5.6vw,54px);font-weight:900;letter-spacing:.02em;direction:ltr;
+  transform:translateY(115%);animation:riseUp .42s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes riseUp{to{transform:none}}
+.rise__bar{display:block;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right center;animation:barOut .34s cubic-bezier(.6,0,.35,1) .34s forwards}
+@keyframes barOut{to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .demo{transition:none}
+  .hstroke path,.rise__name,.rise__bar{animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Hesham Designer — الموقع">
+    <span class="brand__mark" aria-hidden="true">H</span>
+    <span class="brand__name">Hesham&nbsp;Designer</span>
+  </a>
+  <a class="back" href="index.html">الموقع ↗</a>
+</header>
+
+<main>
+  <span class="eyebrow"><b>Loading screens</b><i></i><span>٣ تجارب</span></span>
+  <h1>شاشات التحميل — دوس على أي واحدة تشوفها</h1>
+  <p class="lead">كل واحدة أقل من ثانية، بنفس هوية الموقع: غامق، أحمر، ومن غير ظلال. دي صفحة تجربة لوحدها ومش مربوطة بشاشة التحميل الحقيقية في الموقع.</p>
+
+  <div class="list">
+    <button class="demo" type="button" data-demo="h">
+      <span class="demo__n" aria-hidden="true">١</span>
+      <span class="demo__t">
+        <b>خط أحمر بيرسم حرف H</b>
+        <span>خط رفيع بيرسم الحرف، وأول ما يكتمل الصفحة تظهر.</span>
+      </span>
+      <span class="demo__go" aria-hidden="true">PLAY</span>
+    </button>
+
+    <button class="demo" type="button" data-demo="count">
+      <span class="demo__n" aria-hidden="true">٢</span>
+      <span class="demo__t">
+        <b>عدّاد من ٠ لـ ١٠٠</b>
+        <span>رقم ضخم في نص الشاشة بيعد لحد المية بخط الموقع.</span>
+      </span>
+      <span class="demo__go" aria-hidden="true">PLAY</span>
+    </button>
+
+    <button class="demo" type="button" data-demo="rise">
+      <span class="demo__n" aria-hidden="true">٣</span>
+      <span class="demo__t">
+        <b>الاسم بيطلع من تحت</b>
+        <span>Hesham Designer بيطلع بسرعة، وتحته شريط رفيع بيكمل عرض الشاشة.</span>
+      </span>
+      <span class="demo__go" aria-hidden="true">PLAY</span>
+    </button>
+  </div>
+
+  <p class="status" id="status" role="status" aria-live="polite">دوس على أي واحدة.</p>
+  <p class="note">كل شاشة بتقفل لوحدها في أقل من ثانية. ولو الجهاز مفعّل عليه «تقليل الحركة» (reduced motion)، الشاشة بتتخطى على طول.</p>
+</main>
+
+<script>
+(function () {
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var status = document.getElementById('status');
+  var busy = false;
+
+  function say(html) { status.innerHTML = html; }
+
+  function make(kind) {
+    var ov = document.createElement('div');
+    ov.className = 'ov';
+    ov.setAttribute('aria-hidden', 'true');
+    if (kind === 'h') {
+      ov.innerHTML =
+        '<svg class="hstroke" viewBox="0 0 120 120" aria-hidden="true">' +
+        '<path class="v1" d="M34 18 V102"/>' +
+        '<path class="v2" d="M86 18 V102"/>' +
+        '<path class="bar" d="M34 60 H86"/>' +
+        '</svg>';
+    } else if (kind === 'count') {
+      ov.innerHTML = '<div class="count"><span id="cnt">0</span><small>%</small></div>';
+    } else {
+      ov.innerHTML =
+        '<div class="rise">' +
+        '<span class="rise__mask"><span class="rise__name">Hesham Designer</span></span>' +
+        '<span class="rise__bar"></span>' +
+        '</div>';
+    }
+    return ov;
+  }
+
+  function run(kind) {
+    if (busy) return;
+    var label = { h: 'الخط اللي بيرسم حرف H', count: 'العدّاد', rise: 'الاسم اللي بيطلع' }[kind];
+
+    if (RM) {
+      say('«تقليل الحركة» مفعّل على جهازك، فشاشة <b>' + label + '</b> اتخطت زي ما المفروض.');
+      return;
+    }
+
+    busy = true;
+    say('بتشغّل: <b>' + label + '</b>');
+    var ov = make(kind);
+    document.body.appendChild(ov);
+    var start = performance.now();
+
+    if (kind === 'count') {
+      var el = ov.querySelector('#cnt');
+      var dur = 720;
+      var tick = function (now) {
+        var p = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(eased * 100));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    var fade = window.setTimeout(function () {
+      ov.classList.add('is-out');
+      window.setTimeout(function () {
+        if (ov.parentNode) ov.parentNode.removeChild(ov);
+        busy = false;
+        say('خلصت: <b>' + label + '</b> — ' + Math.round(performance.now() - start) + ' مللي ثانية.');
+      }, 190);
+    }, 700);
+
+    /* hard cap: never more than a second on screen */
+    window.setTimeout(function () {
+      if (ov.parentNode) {
+        window.clearTimeout(fade);
+        ov.parentNode.removeChild(ov);
+        busy = false;
+      }
+    }, 980);
+  }
+
+  document.querySelectorAll('.demo').forEach(function (btn) {
+    btn.addEventListener('click', function () { run(btn.getAttribute('data-demo')); });
+  });
+})();
+</script>
+</body>
+</html>
