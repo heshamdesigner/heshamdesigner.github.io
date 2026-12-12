@@ -126,8 +126,22 @@
     root.innerHTML = html;
 
     document.title = item.title + ' — Hesham Designer';
+    var desc = (item.idea || item.alt || item.title) + ' — مشروع من أعمال Hesham Designer.';
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', (item.alt || item.title) + ' — مشروع من أعمال Hesham Designer.');
+    if (md) md.setAttribute('content', desc);
+
+    var pageUrl = 'https://heshamdesigner.github.io/project.html?p=' + encodeURIComponent(item.id || slugOf(item.image));
+    var posterUrl = item.image ? 'https://heshamdesigner.github.io/' + String(item.image).replace(/^\.?\//, '') : '';
+    var metaSet = function (sel, val) {
+      if (!val) return;
+      var el = document.querySelector(sel);
+      if (el) el.setAttribute('content', val);
+    };
+    metaSet('meta[property="og:title"]', item.title + ' — Hesham Designer');
+    metaSet('meta[property="og:description"]', desc);
+    metaSet('meta[property="og:url"]', pageUrl);
+    metaSet('meta[name="twitter:title"]', item.title + ' — Hesham Designer');
+    metaSet('meta[name="twitter:description"]', desc);
 
     var fab = document.getElementById('waFab');
     if (fab) fab.setAttribute('href', waUrl(contact.phoneDigits, contact.whatsappMessage));
