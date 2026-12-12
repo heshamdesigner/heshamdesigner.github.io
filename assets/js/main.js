@@ -25,6 +25,116 @@
   }, { passive: true });
   onScroll();
 
+  /* ---------- motion system: one curve, three durations ---------- */
+  var DUR_SLOW = 720;                 // the glide between sections
+  function easeOut(t) { return 1 - Math.pow(1 - t, 5); }  // same shape as --ease
+
+  /* the pinned bar's height, shared with CSS so anchors land below it */
+  function measureHeader() {
+    if (!header) return;
+    var h = Math.round(header.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--header-h', h + 'px');
+  }
+  measureHeader();
+  window.addEventListener('resize', measureHeader, { passive: true });
+  window.addEventListener('load', measureHeader);
+
+  /* ---------- glide to a section instead of jumping ---------- */
+  var glideRaf = null;
+
+  function headerGap() {
+    if (!header) return 18;
+    var cs = window.getComputedStyle(header);
+    if (cs.position !== 'fixed' && cs.position !== 'sticky') return 18;
+    return header.getBoundingClientRect().height + 18;
+  }
+
+  function stopGlide() {
+    if (glideRaf) { window.cancelAnimationFrame(glideRaf); glideRaf = null; }
+    document.documentElement.style.scrollBehavior = '';
+    document.documentElement.classList.remove('is-gliding');
+  }
+
+  function showIn(el) {
+    if (!el) return;
+    if (el.classList && el.classList.contains('reveal')) el.classList.add('is-in');
+    [].slice.call(el.querySelectorAll('.reveal')).forEach(function (n) { n.classList.add('is-in'); });
+  }
+
+  function sectionTop(el) {
+    if (!el || el.id === 'top') return 0;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y - headerGap()));
+  }
+
+  function glideTo(y, animate) {
+    stopGlide();
+    var from = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var dist = y - from;
+    if (!animate || reduce || Math.abs(dist) < 3) { window.scrollTo(0, y); return; }
+    document.documentElement.style.scrollBehavior = 'auto';  // the loop drives, not CSS
+    document.documentElement.classList.add('is-gliding');
+    var t0 = null;
+    glideRaf = window.requestAnimationFrame(function step(now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / DUR_SLOW);
+      window.scrollTo(0, Math.round(from + dist * easeOut(t)));
+      if (t < 1) {
+        glideRaf = window.requestAnimationFrame(step);
+      } else {
+        glideRaf = null;
+        document.documentElement.classList.remove('is-gliding');
+        document.documentElement.style.scrollBehavior = '';
+      }
+    });
+  }
+
+  /* a wheel, a finger or a key cancels the glide: the visitor wins */
+  ['wheel', 'touchstart', 'keydown'].forEach(function (evt) {
+    window.addEventListener(evt, stopGlide, { passive: true });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.length < 2) return;
+    var el = document.getElementById(href.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    showIn(el);
+    // start the posters loading now so the fly-past is not empty boxes
+    [].slice.call(document.querySelectorAll('.work img')).forEach(function (img) { img.loading = 'eager'; });
+    glideTo(sectionTop(el), true);
+    if (window.history && window.history.replaceState) window.history.replaceState(null, '', href);
+    if (el.id !== 'top') {
+      el.setAttribute('tabindex', '-1');
+      try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+    }
+  });
+
+  /* ---------- which section am I in? (nav follows the page) ---------- */
+  var navLinks = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var navTargets = navLinks.map(function (a) {
+    var id = (a.getAttribute('href') || '').slice(1);
+    return id ? document.getElementById(id) : null;
+  });
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var navSeen = {};
+    var navIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { navSeen[en.target.id] = en.isIntersecting; });
+      var current = null;
+      navTargets.forEach(function (t) { if (t && navSeen[t.id]) current = t.id; });
+      navLinks.forEach(function (a) {
+        var on = !!current && a.getAttribute('href') === '#' + current;
+        a.classList.toggle('is-current', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    navTargets.forEach(function (t) { if (t) navIo.observe(t); });
+  }
+
   /* ---------- scroll reveals ---------- */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {

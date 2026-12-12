@@ -33,13 +33,18 @@
   --line-strong:rgba(255,255,255,.16);
   --max:1240px;
   --ease:cubic-bezier(.22,1,.36,1);
+  --dur-quick:260ms;
+  --dur:420ms;
+  --dur-slow:720ms;
+  --header-h:64px;
   --sp:clamp(72px,10vw,140px);
   --r:16px;
 }
 
 /* ---------- reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);
@@ -640,6 +645,24 @@ body.is-locked{overflow:hidden}
 .about__card{transition:transform .6s var(--ease),border-color .5s}
 .about__card:hover{transform:translateY(-4px);border-color:rgba(255,47,47,.35)}
 
+/* anchor targets stop clear of the pinned bar (main.js keeps --header-h true) */
+section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
+
+/* the section you are actually reading */
+.nav a.is-current{color:var(--ink)}
+.nav a.is-current::after{transform:scaleX(1);transform-origin:left}
+.nav a:focus-visible{color:var(--ink)}
+
+/* keyboard gets the same card feedback as the mouse, minus the shadow */
+.work__btn:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.work__btn:focus-visible img{transform:scale(1.035);filter:saturate(1.06)}
+.work__btn:focus-visible::before{opacity:1}
+.work:focus-within .work__btn{transform:translateY(-6px);border-color:rgba(255,47,47,.55)}
+.work:focus-within .work__zoom{opacity:1;transform:scale(1)}
+
+/* press feedback, on the same curve as everything else */
+.btn:active,.header__cta:active,.copy:active,.lb-btn:active{transform:translateY(0) scale(.98);transition-duration:var(--dur-quick)}
+
 /* phone underline */
 .phone{position:relative}
 .phone::before{
@@ -656,7 +679,26 @@ body.is-locked{overflow:hidden}
 .is-static .hero__stage,
 .is-static .hero h1::after{animation:none !important;opacity:1 !important;transform:none !important}
 
+/* ============================================================
+   Motion layer v3 — one curve, three durations, nav that follows
+   the page. Nothing here hides content: without JS, or with motion
+   turned off, every section is simply there.
+   ============================================================ */
+
+/* the nav link you just asked for, while the page is gliding */
+.nav a.is-current{transition:color var(--dur) var(--ease)}
+
+/* the reveal keeps its 34px lift; the delay stays under 250ms so
+   nothing ever feels like it is waiting for you */
+.js .reveal{transition-duration:var(--dur-slow)}
+
+/* while the page is gliding, things it passes pop in instead of
+   fading: nobody wants a half-drawn page flying past */
+.js.is-gliding .reveal{transition:none}
+
 @media (prefers-reduced-motion:reduce){
   .js .hero h1::after,.hero-fx{display:none}
   .hero h1 .l2{animation:none}
+  .work__btn:focus-visible img{transform:none}
+  .work:focus-within .work__btn{transform:none}
 }
