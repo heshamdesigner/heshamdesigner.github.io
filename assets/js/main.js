@@ -16,6 +16,7 @@
   /* ---------- header + scroll progress ---------- */
   var header = document.getElementById('siteHeader');
   var bar = document.getElementById('progress');
+  var toTop = document.getElementById('toTopFab');
   var ticking = false;
 
   function onScroll() {
@@ -26,6 +27,8 @@
       var p = h > 0 ? Math.min(y / h, 1) : 0;
       bar.style.transform = 'scaleX(' + p + ')';
     }
+    /* the way back only shows up once you are properly down the page */
+    if (toTop) toTop.classList.toggle('is-on', y > window.innerHeight * 0.6);
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -133,6 +136,19 @@
       catch (err) { console.warn('[motion] focus(preventScroll) failed, using plain focus:', err); el.focus(); }
     }
   });
+
+  /* ---------- the way back to the top ---------- */
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      glideTo(0, true);
+      var top = document.getElementById('top');
+      if (top) {
+        top.setAttribute('tabindex', '-1');
+        try { top.focus({ preventScroll: true }); }
+        catch (err) { console.warn('[motion] focus(preventScroll) failed, using plain focus:', err); top.focus(); }
+      }
+    });
+  }
 
   /* ---------- which section am I in? (nav follows the page) ---------- */
   var navLinks = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));

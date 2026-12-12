@@ -789,3 +789,28 @@ body.is-hidden .section-fx span{animation-play-state:paused}
   .section-fx{display:none}
   .disc__vinyl{animation:none !important}
 }
+
+/* ============================================================
+   Back to the top — bottom left, only once you are down the page
+   ============================================================ */
+.to-top-fab{
+  position:fixed;z-index:75;
+  left:clamp(14px,3vw,26px);
+  bottom:calc(clamp(14px,3vw,26px) + env(safe-area-inset-bottom,0px));
+  width:48px;height:48px;padding:0;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(12,12,15,.82);
+  border:1px solid var(--line-strong);
+  color:var(--ink);cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(10px) scale(.94);pointer-events:none;
+  transition:opacity .4s var(--ease),transform .4s var(--ease),border-color .3s,background .3s;
+}
+.to-top-fab.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top-fab:hover{border-color:rgba(255,47,47,.6);background:rgba(20,20,24,.92)}
+.to-top-fab:active{transform:scale(.96)}
+.to-top-fab svg{width:18px;height:18px}
+body.is-locked .to-top-fab{opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .to-top-fab{width:44px;height:44px}
+}
