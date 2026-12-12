@@ -580,6 +580,12 @@
       }, 14000);
       audio.src = qSrc;
       try { audio.load(); } catch (err) { /* the src assignment is enough on some browsers */ }
+      /* iOS Safari only lets play() through inside the tap itself, so start here
+         and move to the random spot as soon as the length is known. */
+      var go = audio.play();
+      if (go && go.catch) {
+        go.catch(function (err) { fail('المتصفح رفض التشغيل: ' + (err && err.name || err)); });
+      }
     }
 
     audio.addEventListener('loadedmetadata', function () {
@@ -594,10 +600,6 @@
         try { audio.currentTime = at; } catch (err) { console.warn('[quran] seek failed:', err); }
       }
       qDiag.offset = Math.round(at * 10) / 10;
-      var p = audio.play();
-      if (p && p.catch) {
-        p.catch(function (err) { fail('المتصفح رفض التشغيل: ' + (err && err.name || err)); });
-      }
     });
 
     audio.addEventListener('playing', function () {
