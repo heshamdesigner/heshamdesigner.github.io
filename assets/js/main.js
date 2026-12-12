@@ -625,10 +625,9 @@
     });
   }
 
-  /* ---------- the opening screen: gone in well under a second ---------- */
+  /* ---------- the opening screen: the H draws itself, then the page appears ---------- */
   var loader = document.getElementById('loader');
   if (loader) {
-    var loaderStart = (window.performance && performance.now) ? performance.now() : Date.now();
     var loaderGone = false;
     var dropLoader = function () {
       if (loaderGone) return;
@@ -639,17 +638,28 @@
       loader.style.visibility = 'hidden';
       window.setTimeout(function () {
         if (loader.parentNode) loader.parentNode.removeChild(loader);
-      }, 340);
+      }, 200);
     };
-    /* a very short floor so it never flashes, then straight out of the way */
-    var afterLoad = function () {
-      var now = (window.performance && performance.now) ? performance.now() : Date.now();
-      var left = 180 - (now - loaderStart);
-      if (left > 0) window.setTimeout(dropLoader, left); else dropLoader();
-    };
-    if (document.readyState === 'complete') afterLoad();
-    else window.addEventListener('load', afterLoad);
-    window.setTimeout(dropLoader, 950);   /* the cap: never longer than this */
+    var root = document.documentElement;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) root.classList.add('no-loader');
+
+    if (root.classList.contains('no-loader')) {
+      /* nothing to draw: the page is just there */
+      dropLoader();
+    } else {
+      /* the letter draws in ~0.65s from the first paint; the page appears the moment it finishes */
+      var now = (window.performance && performance.now) ? performance.now() : 0;
+      var paints = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('paint') : [];
+      var firstPaint = 0;
+      for (var i = 0; i < paints.length; i++) { if (paints[i].name === 'first-paint') firstPaint = paints[i].startTime; }
+      if (!firstPaint) firstPaint = now;
+      var drawEnd = Math.max(0, firstPaint + 700 - now);
+      var lastStroke = loader.querySelector('.ld-bar');
+      if (lastStroke) lastStroke.addEventListener('animationend', dropLoader);
+      window.setTimeout(dropLoader, drawEnd);
+      window.setTimeout(dropLoader, Math.max(drawEnd, firstPaint + 980 - now));   /* hard cap: under a second */
+    }
   }
 
   /* ---------- year ---------- */
