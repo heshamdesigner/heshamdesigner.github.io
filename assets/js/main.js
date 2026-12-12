@@ -242,9 +242,11 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /* the poster itself opens the project page now; the corner badge still
+     opens the big view */
   figures.forEach(function (f, i) {
-    var btn = f.querySelector('.work__btn');
-    if (btn) btn.addEventListener('click', function () { open(i); });
+    var btn = f.querySelector('.work__zoom');
+    if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); open(i); });
   });
 
   document.getElementById('lbClose').addEventListener('click', close);
@@ -621,6 +623,33 @@
       if (qState === 'playing' || qState === 'loading') stop('واقف · اضغط لسورة تانية');
       else start();
     });
+  }
+
+  /* ---------- the opening screen: gone in well under a second ---------- */
+  var loader = document.getElementById('loader');
+  if (loader) {
+    var loaderStart = (window.performance && performance.now) ? performance.now() : Date.now();
+    var loaderGone = false;
+    var dropLoader = function () {
+      if (loaderGone) return;
+      loaderGone = true;
+      try { sessionStorage.setItem('hd_seen', '1'); } catch (err) { /* private mode */ }
+      loader.classList.add('is-done');
+      loader.style.opacity = '0';
+      loader.style.visibility = 'hidden';
+      window.setTimeout(function () {
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+      }, 340);
+    };
+    /* a very short floor so it never flashes, then straight out of the way */
+    var afterLoad = function () {
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      var left = 180 - (now - loaderStart);
+      if (left > 0) window.setTimeout(dropLoader, left); else dropLoader();
+    };
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad);
+    window.setTimeout(dropLoader, 950);   /* the cap: never longer than this */
   }
 
   /* ---------- year ---------- */

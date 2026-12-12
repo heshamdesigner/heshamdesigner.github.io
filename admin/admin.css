@@ -205,3 +205,23 @@ h1,h2,h3,p{margin:0}
 @keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 .steps--tight{gap:8px;margin:6px 0}
 .steps--tight li{font-size:13px}
+
+/* صفحة المشروع — صورة "قبل" وخانات التفاصيل */
+.work__before{
+  display:flex;gap:12px;align-items:center;
+  border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px;
+}
+.work__beforeThumb{
+  width:78px;height:58px;flex:none;border-radius:8px;overflow:hidden;
+  background:#0a0a0c;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:11px;color:var(--muted);
+}
+.work__beforeThumb img{width:100%;height:100%;object-fit:cover;display:block}
+.work__beforeMeta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.work__beforeMeta em{font-size:11.5px;color:#7f7a76;font-style:normal;line-height:1.6}
+.work__beforeBtns{display:flex;gap:8px;flex-wrap:wrap}
+.fieldrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fieldrow .field{margin-bottom:8px}
+@media (max-width:760px){
+  .fieldrow{grid-template-columns:1fr}
+}

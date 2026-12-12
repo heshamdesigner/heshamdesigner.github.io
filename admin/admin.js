@@ -319,6 +319,29 @@
     main.appendChild(field('العنوان', item.title, function (v) { item.title = v; touch(); }));
     main.appendChild(field('الوصف تحت الصورة', item.caption, function (v) { item.caption = v; touch(); }));
     main.appendChild(field('الوصف للي مش شايف الصورة (alt)', item.alt, function (v) { item.alt = v; touch(); }));
+
+    /* --- صفحة المشروع --- */
+    var ideaLabel = document.createElement('label');
+    ideaLabel.className = 'field';
+    var ideaSpan = document.createElement('span');
+    ideaSpan.textContent = 'الفكرة — الكلام اللي بيظهر في صفحة المشروع';
+    var ideaTa = document.createElement('textarea');
+    ideaTa.rows = 3;
+    ideaTa.placeholder = 'إيه فكرة البوستر، وإيه اللي عملته فيه. سطرين كفاية.';
+    ideaTa.value = item.idea || '';
+    ideaTa.oninput = function () { item.idea = ideaTa.value; touch(); };
+    ideaLabel.appendChild(ideaSpan); ideaLabel.appendChild(ideaTa);
+    main.appendChild(ideaLabel);
+
+    main.appendChild(beforeSlot(item));
+
+    var details = document.createElement('div');
+    details.className = 'fieldrow';
+    details.appendChild(field('العميل (اختياري)', item.client || '', function (v) { item.client = v; touch(); }));
+    details.appendChild(field('السنة (اختياري)', item.year || '', function (v) { item.year = v; touch(); }));
+    details.appendChild(field('الأدوات (اختياري)', item.tools || '', function (v) { item.tools = v; touch(); }));
+    main.appendChild(details);
+
     if (i === 0) {
       main.appendChild(field('التسمية الإنجليزية (بتظهر تحت صورة أول الصفحة)', item.label || '', function (v) { item.label = v; touch(); }));
     }
@@ -385,6 +408,78 @@
         item.h = probe.naturalHeight;
         renderWorks();
         touch();
+      };
+      probe.onerror = function () { alert('مش قادر أقرا الصورة دي. جرب صورة تانية.'); };
+      probe.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function beforeSlot(item) {
+    var wrap = document.createElement('div');
+    wrap.className = 'work__before';
+
+    var thumb = document.createElement('div');
+    thumb.className = 'work__beforeThumb';
+    if (item.before) {
+      var im = document.createElement('img');
+      im.alt = '';
+      im.src = state.previews[item.before] || ('../' + item.before);
+      thumb.appendChild(im);
+    } else {
+      thumb.textContent = 'مفيش';
+    }
+
+    var meta = document.createElement('div');
+    meta.className = 'work__beforeMeta';
+    var tip = document.createElement('em');
+    tip.textContent = 'صورة قبل التصميم (اختياري) — بتظهر جنب البوستر في صفحة المشروع';
+    meta.appendChild(tip);
+
+    var row = document.createElement('div');
+    row.className = 'work__beforeBtns';
+
+    var lab = document.createElement('label');
+    lab.className = 'btn btn--ghost btn--sm';
+    lab.textContent = item.before ? 'غيّر صورة قبل' : 'ارفع صورة قبل';
+    var file = document.createElement('input');
+    file.type = 'file'; file.accept = 'image/*'; file.style.display = 'none';
+    file.onchange = function () { onPickBefore(file.files[0], item); };
+    lab.appendChild(file);
+    row.appendChild(lab);
+
+    if (item.before) {
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn btn--ghost btn--sm';
+      del.textContent = 'امسحها';
+      del.onclick = function () {
+        delete item.before;
+        renderWorks(); touch();
+      };
+      row.appendChild(del);
+    }
+
+    meta.appendChild(row);
+    wrap.appendChild(thumb); wrap.appendChild(meta);
+    return wrap;
+  }
+
+  function onPickBefore(file, item) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { alert('الملف لازم يكون صورة.'); return; }
+    if (file.size > 8 * 1024 * 1024) { alert('الصورة كبيرة (أكتر من 8 ميجا). صغّرها شوية وجرب تاني.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = reader.result;
+      var probe = new Image();
+      probe.onload = function () {
+        var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        var path = 'assets/img/uploads/before-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.' + ext;
+        state.uploads[path] = { base64: String(dataUrl).split(',')[1], mime: file.type };
+        state.previews[path] = dataUrl;
+        item.before = path;
+        renderWorks(); touch();
       };
       probe.onerror = function () { alert('مش قادر أقرا الصورة دي. جرب صورة تانية.'); };
       probe.src = dataUrl;
@@ -588,7 +683,11 @@
     };
     $('#addMarquee').onclick = function () { state.content.marquee.push('كلمة جديدة'); renderMarquee(); touch(); };
     $('#addWork').onclick = function () {
-      state.content.works.items.push({ image: '', w: 1600, h: 1600, alt: '', title: 'عمل جديد', caption: '', label: '' });
+      state.content.works.items.push({
+        id: 'work-' + Date.now().toString(36),
+        image: '', w: 1600, h: 1600, alt: '', title: 'عمل جديد', caption: '', label: '',
+        idea: '', before: '', client: '', year: '', tools: ''
+      });
       renderWorks(); touch();
     };
     $('#addService').onclick = function () {

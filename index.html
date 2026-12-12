@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className+=" js";</script>
+<script>document.documentElement.className+=" js";try{if(sessionStorage.getItem("hd_seen"))document.documentElement.className+=" no-loader";}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hesham Designer — مصمم جرافيك</title>
 <meta name="description" content="هشام — مصمم جرافيك مصري. بوسترات وإعلانات للمدرسين والدكاترة بتصميم سينمائي.">
@@ -11,6 +11,13 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <span class="loader__h">H</span>
+    <span class="loader__bar"></span>
+  </div>
+</div>
 
 <div class="bg-fx" aria-hidden="true">
   <div class="bg-fx__glow"></div>
@@ -154,17 +161,19 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Selected Work — 06</span>
         <h2>أعمال مختارة</h2>
-        <p>ستة بوسترات من شغلي. دوس على أي واحد يفتح بحجم أكبر وتشوف تفاصيله.</p>
+        <p>ستة بوسترات من شغلي. دوس على أي واحد تفتح صفحة المشروع وتشوف تفاصيله، أو دوس على العلامة اللي فوق الصورة تكبّرها.</p>
       </div>
 
       <div class="works__cols">
         <div class="works__col">
 
         <figure class="work reveal" style="--n:1" data-d="1">
-          <button class="work__btn" type="button" aria-label="افتح بوستر مراجعة شهر نوفمبر بحجم أكبر">
+          <div class="work__media">
+          <a class="work__btn" href="project.html?p=poster-1" aria-label="افتح صفحة مشروع مراجعة شهر نوفمبر">
             <img src="assets/img/poster-1.jpg" width="4160" height="2340" alt="بوستر «مراجعة شهر نوفمبر» — تصميم إعلاني لمراجعة لغة إنجليزية" loading="lazy" decoding="async">
-            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
-          </button>
+          </a>
+          <button class="work__zoom" type="button" aria-label="كبّر بوستر مراجعة شهر نوفمبر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
           <figcaption class="work__cap">
             <div>
               <span class="work__idx">01</span>
@@ -175,10 +184,12 @@
         </figure>
 
         <figure class="work reveal" style="--n:3" data-d="1">
-          <button class="work__btn" type="button" aria-label="افتح بوستر مراجعة علي مقاسك بحجم أكبر">
+          <div class="work__media">
+          <a class="work__btn" href="project.html?p=poster-3" aria-label="افتح صفحة مشروع مراجعة علي مقاسك">
             <img src="assets/img/poster-3.jpg" width="4160" height="2340" alt="بوستر «مراجعة علي مقاسك» — تصميم إعلاني لمراجعة لغة إنجليزية" loading="lazy" decoding="async">
-            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
-          </button>
+          </a>
+          <button class="work__zoom" type="button" aria-label="كبّر بوستر مراجعة علي مقاسك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
           <figcaption class="work__cap">
             <div>
               <span class="work__idx">03</span>
@@ -189,10 +200,12 @@
         </figure>
 
         <figure class="work reveal" style="--n:5" data-d="1">
-          <button class="work__btn" type="button" aria-label="افتح بوستر طريقة مذاكرة الكيمياء بحجم أكبر">
+          <div class="work__media">
+          <a class="work__btn" href="project.html?p=poster-5" aria-label="افتح صفحة مشروع طريقة مذاكرة الكيمياء">
             <img src="assets/img/poster-5.jpg" width="1080" height="1350" alt="بوستر «طريقة مذاكرة الكيمياء» — تصميم إعلاني فيه مواعيد الحجز" loading="lazy" decoding="async">
-            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
-          </button>
+          </a>
+          <button class="work__zoom" type="button" aria-label="كبّر بوستر طريقة مذاكرة الكيمياء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
           <figcaption class="work__cap">
             <div>
               <span class="work__idx">05</span>
@@ -206,10 +219,12 @@
         <div class="works__col">
 
         <figure class="work reveal" style="--n:2" data-d="2">
-          <button class="work__btn" type="button" aria-label="افتح بوستر بنية جزيء الـ DNA بحجم أكبر">
+          <div class="work__media">
+          <a class="work__btn" href="project.html?p=poster-2" aria-label="افتح صفحة مشروع بنية جزيء الـ DNA">
             <img src="assets/img/poster-2.jpg" width="1600" height="1600" alt="بوستر «بنية جزيء الـ DNA» — تصميم تعليمي لمادة الأحياء" loading="lazy" decoding="async">
-            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
-          </button>
+          </a>
+          <button class="work__zoom" type="button" aria-label="كبّر بوستر بنية جزيء الـ DNA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
           <figcaption class="work__cap">
             <div>
               <span class="work__idx">02</span>
@@ -220,10 +235,12 @@
         </figure>
 
         <figure class="work reveal" style="--n:4" data-d="2">
-          <button class="work__btn" type="button" aria-label="افتح بوستر اللعبة الكبيرة بحجم أكبر">
+          <div class="work__media">
+          <a class="work__btn" href="project.html?p=poster-4" aria-label="افتح صفحة مشروع اللعبة الكبيرة">
             <img src="assets/img/poster-4.jpg" width="1600" height="1600" alt="بوستر «اللعبة الكبيرة» — تصميم ترويجي لمادة الكيمياء للصف الثاني الثانوي" loading="lazy" decoding="async">
-            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
-          </button>
+          </a>
+          <button class="work__zoom" type="button" aria-label="كبّر بوستر اللعبة الكبيرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
           <figcaption class="work__cap">
             <div>
               <span class="work__idx">04</span>
@@ -234,10 +251,12 @@
         </figure>
 
         <figure class="work reveal" style="--n:6" data-d="2">
-          <button class="work__btn" type="button" aria-label="افتح بوستر ورشة الباب الأول بحجم أكبر">
+          <div class="work__media">
+          <a class="work__btn" href="project.html?p=poster-6" aria-label="افتح صفحة مشروع ورشة الباب الأول">
             <img src="assets/img/poster-6.jpg" width="4160" height="2340" alt="بوستر «ورشة الباب الأول» — تصميم إعلاني لمادة الكيمياء للصف الثالث الثانوي" loading="lazy" decoding="async">
-            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
-          </button>
+          </a>
+          <button class="work__zoom" type="button" aria-label="كبّر بوستر ورشة الباب الأول"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
           <figcaption class="work__cap">
             <div>
               <span class="work__idx">06</span>
@@ -418,6 +437,10 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<a class="wa-fab" id="waFab" href="https://wa.me/201121210304?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88+%D9%88%D8%AD%D8%A7%D8%A8%D8%A8+%D8%A3%D8%AA%D9%83%D9%84%D9%85+%D9%85%D8%B9%D8%A7%D9%83+%D9%81%D9%8A+%D8%AA%D8%B5%D9%85%D9%8A%D9%85." target="_blank" rel="noopener" aria-label="كلمني على واتساب">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.7 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.6 1.4c.1.2 0 .4-.1.6l-.5.5c-.1.2-.2.3 0 .6a6 6 0 0 0 2.7 2.3c.3.1.5.1.6 0l.6-.6c.2-.2.3-.2.6-.1l1.4.7c.3.1.4.3.4.5v.5c0 .4-.3 1-.7 1.2-.5.3-1.3.5-2.4.2a10 10 0 0 1-4.9-3.9c-.6-.9-1-1.9-1-2.7 0-.7.2-1.2.4-1.4Z"/></svg>
+</a>
 
 <script src="assets/js/main.js"></script>
 </body>

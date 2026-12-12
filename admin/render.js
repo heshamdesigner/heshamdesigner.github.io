@@ -37,14 +37,24 @@
     return row('') + row(' marquee__row--alt') + '\n  ';
   }
 
+  /* the poster file name is the project's address: it survives re-ordering
+     the grid, and project.html finds the project by it */
+  function slugOf(image) {
+    return String(image || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+  }
+
   function workFigure(item, index) {
     var n = index + 1;
+    /* the stable id the dashboard keeps, so a project link survives a new image */
+    var slug = item.id || slugOf(item.image);
     return '' +
       '<figure class="work reveal" style="--n:' + n + '" data-d="' + (index % 2 === 0 ? 1 : 2) + '">\n' +
-      '          <button class="work__btn" type="button" aria-label="افتح بوستر ' + esc(item.title) + ' بحجم أكبر">\n' +
+      '          <div class="work__media">\n' +
+      '          <a class="work__btn" href="project.html?p=' + encodeURIComponent(slug) + '" aria-label="افتح صفحة مشروع ' + esc(item.title) + '">\n' +
       '            <img src="' + esc(item.image) + '" width="' + (item.w || 1600) + '" height="' + (item.h || 1600) + '" alt="' + esc(item.alt) + '" loading="lazy" decoding="async">\n' +
-      '            <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>\n' +
-      '          </button>\n' +
+      '          </a>\n' +
+      '          <button class="work__zoom" type="button" aria-label="كبّر بوستر ' + esc(item.title) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>\n' +
+      '          </div>\n' +
       '          <figcaption class="work__cap">\n' +
       '            <div>\n' +
       '              <span class="work__idx">' + pad(n) + '</span>\n' +
