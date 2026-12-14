@@ -79,8 +79,8 @@ h1,h2,p,figure{margin:0}
 .zoom__b p{color:#d6d1cd;font-size:clamp(14px,1.35vw,17px);line-height:1.85;max-width:44ch}
 .rule{display:block;width:64px;height:2px;background:var(--red);border-radius:2px}
 
-.zoom__hint{position:absolute;bottom:clamp(16px,3vw,30px);left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.18em;color:var(--muted);opacity:var(--oh);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.zoom__hint span{display:block;width:1px;height:20px;background:var(--line-strong)}
+.zoom__hint{font-size:12px;letter-spacing:.18em;color:var(--muted);opacity:var(--oh);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.zoom__hint span{display:block;width:1px;height:18px;background:var(--line-strong)}
 .zoom__bar{position:absolute;bottom:0;right:0;left:0;height:2px;background:rgba(255,255,255,.06)}
 .zoom__bar i{display:block;height:100%;width:100%;background:var(--red);transform:scaleX(var(--p));transform-origin:right center}
 
@@ -160,6 +160,7 @@ html:not(.js) .zoom__hint,html:not(.js) .zoom__bar{display:none}
                  alt="بوستر «مراجعة شهر نوفمبر» — تصميم إعلاني لمراجعة لغة إنجليزية">
           </div>
           <span class="zoom__a-cap">01 — November Review</span>
+          <span class="zoom__hint" aria-hidden="true">اسحب لتحت <span></span></span>
         </div>
       </div>
 
@@ -178,7 +179,6 @@ html:not(.js) .zoom__hint,html:not(.js) .zoom__bar{display:none}
         </div>
       </div>
 
-      <div class="zoom__hint" aria-hidden="true">اسحب لتحت <span></span></div>
       <div class="zoom__bar" aria-hidden="true"><i></i></div>
     </div>
   </section>
