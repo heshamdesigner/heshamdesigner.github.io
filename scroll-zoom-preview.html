@@ -36,7 +36,7 @@ h1,h2,p,figure{margin:0}
 ::selection{background:var(--red);color:#fff}
 
 /* ---------- top bar ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(16px,4vw,36px);border-bottom:1px solid var(--line)}
+.top{position:absolute;top:0;right:0;left:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(16px,4vw,36px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand__mark{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900;font-size:16px;line-height:1}
 .brand__name{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;direction:ltr;white-space:nowrap}
