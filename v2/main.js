@@ -18,11 +18,11 @@
   }
 
   function swap(st, p) {
-    var z = ease(seg(p, 0, 0.8));
-    var rev = ease(seg(p, 0.52, 0.9));
+    var z = ease(seg(p, 0, 0.72));
+    var rev = ease(seg(p, 0.36, 0.72));
     set(st, '--s', (1 + 1.5 * z).toFixed(4));
-    set(st, '--oa', (1 - seg(p, 0.30, 0.68)).toFixed(4));
-    set(st, '--ov', (seg(p, 0.08, 0.62) * 0.95).toFixed(4));
+    set(st, '--oa', (1 - seg(p, 0.22, 0.56)).toFixed(4));
+    set(st, '--ov', (seg(p, 0.06, 0.52) * 0.88).toFixed(4));
     set(st, '--ob', rev.toFixed(4));
     set(st, '--yb', ((1 - rev) * 46).toFixed(2) + 'px');
     set(st, '--sb', (0.96 + 0.04 * rev).toFixed(4));
