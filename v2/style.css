@@ -211,8 +211,8 @@ html:not(.js) .chapter{position:static;opacity:1;transform:none}
 html:not(.js) .step{opacity:1;transform:none}
 
 
-/* --- desktop: hero crop so the name sits on the empty crate area --- */
+* --- desktop: hero crop so the name sits on the empty crate area --- */
 @media (min-width:768px){
-  .hero__media img{transform:scale(1.5);transform-origin:100% 100%}
-  .hero__veil{background:linear-gradient(to top,rgba(8,8,10,.52) 0%,rgba(8,8,10,.24) 30%,rgba(8,8,10,.08) 56%,rgba(8,8,10,.55) 86%,rgba(8,8,10,.94) 100%)}
+  .hero__media img{transform:scale(1.3);transform-origin:100% 100%}
 }
+
