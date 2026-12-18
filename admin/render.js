@@ -48,7 +48,7 @@
     /* the stable id the dashboard keeps, so a project link survives a new image */
     var slug = item.id || slugOf(item.image);
     return '' +
-      '<figure class="work reveal" style="--n:' + n + '" data-d="' + (index % 2 === 0 ? 1 : 2) + '">\n' +
+      '<figure class="work reveal" style="--n:' + n + '" data-d="' + (index % 2 === 0 ? 1 : 2) + '" data-cat="' + esc(item.cat || '') + '">\n' +
       '          <div class="work__media">\n' +
       '          <a class="work__btn" href="project.html?p=' + encodeURIComponent(slug) + '" aria-label="افتح صفحة مشروع ' + esc(item.title) + '">\n' +
       '            <img src="' + esc(item.image) + '" width="' + (item.w || 1600) + '" height="' + (item.h || 1600) + '" alt="' + esc(item.alt) + '" loading="lazy" decoding="async">\n' +
@@ -63,6 +63,20 @@
       '            <p>' + esc(item.caption) + '</p>\n' +
       '          </figcaption>\n' +
       '        </figure>';
+  }
+
+  /* the category bar above the grid: one button per category, plus "all".
+     No categories means no bar at all, so an older content.json renders as before. */
+  function worksFilters(cats, allLabel) {
+    var list = (cats || []).filter(function (c) { return c && c.id; });
+    if (!list.length) return '';
+    var out = '\n      <div class="works__filters" id="worksFilters" role="group" aria-label="تصنيفات الأعمال">\n' +
+      '        <button class="works__filter is-active" type="button" data-cat="*" aria-pressed="true">' + esc(allLabel || 'الكل') + '</button>\n';
+    list.forEach(function (c) {
+      out += '        <button class="works__filter" type="button" data-cat="' + esc(c.id) + '" aria-pressed="false">' + esc(c.name) + '</button>\n';
+    });
+    out += '      </div>\n      <p class="works__empty" id="worksEmpty" hidden>مفيش شغل في التصنيف ده لسه.</p>';
+    return out;
   }
 
   function worksBlock(items) {
@@ -126,6 +140,7 @@
       WORKS_EYEBROW: esc(String(c.works.eyebrow).replace('{{count}}', pad(works.length))),
       WORKS_HEADING: esc(c.works.heading),
       WORKS_INTRO: esc(c.works.intro),
+      WORKS_FILTERS: worksFilters(c.works.categories, c.works.allLabel),
       WORKS: worksBlock(works),
       SERVICES_EYEBROW: esc(c.services.eyebrow),
       SERVICES_HEADING: esc(c.services.heading),

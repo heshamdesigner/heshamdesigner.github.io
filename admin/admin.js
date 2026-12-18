@@ -253,6 +253,7 @@
       };
     });
     renderMarquee();
+    renderCats();
     renderWorks();
     renderServices();
     renderParas();
@@ -283,6 +284,109 @@
       chip.appendChild(input); chip.appendChild(del);
       box.appendChild(chip);
     });
+  }
+
+  /* ---------------- categories ---------------- */
+  function catList() {
+    var w = state.content.works;
+    return w && Array.isArray(w.categories) ? w.categories : [];
+  }
+
+  function worksIn(catId) {
+    return (state.content.works.items || []).filter(function (w) { return w.cat === catId; }).length;
+  }
+
+  function renderCats() {
+    var box = $('#catList');
+    box.innerHTML = '';
+    var list = catList();
+    if (!list.length) {
+      var none = document.createElement('p');
+      none.className = 'card__hint';
+      none.textContent = 'مفيش تصنيفات دلوقتي. ضيف تصنيف، وهيبقى زرار فوق الأعمال في الموقع.';
+      box.appendChild(none);
+      return;
+    }
+    list.forEach(function (cat, i) {
+      var row = document.createElement('div');
+      row.className = 'work';
+      row.style.gridTemplateColumns = '1fr auto';
+
+      var main = document.createElement('div');
+      main.className = 'work__main';
+      var l = document.createElement('label');
+      l.className = 'field';
+      var s = document.createElement('span'); s.textContent = 'اسم التصنيف زي ما بيظهر للزائر';
+      var inp = document.createElement('input');
+      inp.value = cat.name || '';
+      inp.oninput = function () { cat.name = inp.value; touch(); };
+      inp.onchange = function () { renderWorks(); };  /* أسماء التصنيفات في قوائم الأعمال */
+      var used = worksIn(cat.id);
+      var hint = document.createElement('em');
+      hint.textContent = used
+        ? (used === 1 ? 'عمل واحد في التصنيف ده' : used + ' أعمال في التصنيف ده')
+        : 'مفيش أعمال في التصنيف ده لسه — الزرار هيظهر في الموقع وفاضي';
+      l.appendChild(s); l.appendChild(inp); l.appendChild(hint);
+      main.appendChild(l);
+
+      var side = document.createElement('div');
+      side.className = 'work__side';
+      var num = document.createElement('div');
+      num.className = 'work__num';
+      num.textContent = (i < 9 ? '0' : '') + (i + 1);
+      side.appendChild(num);
+      side.appendChild(iconBtn('↑', 'طلّعه فوق', function () { swapCat(i, -1); }, i === 0));
+      side.appendChild(iconBtn('↓', 'نزّله تحت', function () { swapCat(i, 1); }, i === list.length - 1));
+      side.appendChild(iconBtn('🗑', 'امسح', function () {
+        var q = used
+          ? 'التصنيف «' + (cat.name || '') + '» فيه ' + used + ' عمل. لو مسحته، الأعمال دي تبقى «بدون تصنيف» وبتظهر في «الكل» بس. تمام؟'
+          : 'تحذف التصنيف «' + (cat.name || '') + '»؟';
+        if (!confirm(q)) return;
+        (state.content.works.items || []).forEach(function (w) {
+          if (w.cat === cat.id) delete w.cat;
+        });
+        list.splice(i, 1);
+        renderCats(); renderWorks(); touch();
+      }, false, true));
+
+      row.appendChild(main); row.appendChild(side);
+      box.appendChild(row);
+    });
+
+    function swapCat(from, dir) {
+      var to = from + dir;
+      if (to < 0 || to >= list.length) return;
+      var t = list[from]; list[from] = list[to]; list[to] = t;
+      renderCats(); renderWorks(); touch();
+    }
+  }
+
+  function catField(item) {
+    var list = catList();
+    var l = document.createElement('label');
+    l.className = 'field';
+    var s = document.createElement('span'); s.textContent = 'التصنيف — الزرار اللي العمل بيظهر تحته';
+    var sel = document.createElement('select');
+    var none = document.createElement('option');
+    none.value = '';
+    none.textContent = list.length ? 'بدون تصنيف — بيظهر في «الكل» بس' : 'بدون تصنيف (مفيش تصنيفات لسه) — بيظهر في «الكل»';
+    sel.appendChild(none);
+    var known = false;
+    list.forEach(function (cat) {
+      var o = document.createElement('option');
+      o.value = cat.id;
+      o.textContent = cat.name || cat.id;
+      sel.appendChild(o);
+      if (item.cat === cat.id) known = true;
+    });
+    sel.value = known ? item.cat : '';
+    sel.onchange = function () {
+      if (sel.value) item.cat = sel.value; else delete item.cat;
+      touch();
+      renderCats();          /* عدد الأعمال اللي جنب اسم التصنيف */
+    };
+    l.appendChild(s); l.appendChild(sel);
+    return l;
   }
 
   /* ---------------- works ---------------- */
@@ -317,6 +421,7 @@
     main.className = 'work__main';
 
     main.appendChild(field('العنوان', item.title, function (v) { item.title = v; touch(); }));
+    main.appendChild(catField(item));
     main.appendChild(field('الوصف تحت الصورة', item.caption, function (v) { item.caption = v; touch(); }));
     main.appendChild(field('الوصف للي مش شايف الصورة (alt)', item.alt, function (v) { item.alt = v; touch(); }));
 
@@ -579,14 +684,36 @@
     if (!c.works.items.length) return 'لازم يكون فيه عمل واحد على الأقل، أول عمل هو اللي بيظهر في أول الصفحة.';
     var bad = c.works.items.filter(function (w) { return !w.title || !w.image; });
     if (bad.length) return 'فيه عمل من غير عنوان أو صورة. كمّل بياناته الأول.';
+    var cats = catList();
+    var noName = cats.filter(function (x) { return !String(x.name || '').trim(); });
+    if (noName.length) return 'فيه تصنيف من غير اسم. اكتب اسمه أو امسحه الأول.';
     if (!/^\d{8,15}$/.test(String(c.contact.phoneDigits).replace(/\D/g, ''))) return 'رقم التليفون لازم يكون أرقام بس بالكود الدولي، مثال 201121210304.';
     return null;
+  }
+
+  /* البيانات تفضل مظبوطة: تصنيفات من غير تكرار، وكل عمل مربوط بتصنيف موجود */
+  function normalizeCats() {
+    var w = state.content.works;
+    var seen = {};
+    var clean = [];
+    (Array.isArray(w.categories) ? w.categories : []).forEach(function (x) {
+      if (!x || !x.id || seen[x.id]) return;
+      seen[x.id] = 1;
+      if (!String(x.name || '').trim()) x.name = x.id;
+      clean.push(x);
+    });
+    w.categories = clean;
+    (w.items || []).forEach(function (it) {
+      if (it.cat && !seen[it.cat]) delete it.cat;
+    });
+    if (!String(w.allLabel || '').trim()) w.allLabel = 'الكل';
   }
 
   function save() {
     if (state.busy) return;
     var problem = validate();
     if (problem) { msg($('#appMsg'), 'err', problem); return; }
+    normalizeCats();
 
     state.busy = true;
     var btn = $('#save');
@@ -686,9 +813,15 @@
       state.content.works.items.push({
         id: 'work-' + Date.now().toString(36),
         image: '', w: 1600, h: 1600, alt: '', title: 'عمل جديد', caption: '', label: '',
-        idea: '', before: '', client: '', year: '', tools: ''
+        idea: '', before: '', client: '', year: '', tools: '', cat: ''
       });
       renderWorks(); touch();
+    };
+    $('#addCat').onclick = function () {
+      var w = state.content.works;
+      if (!Array.isArray(w.categories)) w.categories = [];
+      w.categories.push({ id: 'cat-' + Date.now().toString(36), name: 'تصنيف جديد' });
+      renderCats(); renderWorks(); touch();
     };
     $('#addService').onclick = function () {
       state.content.services.items.push({ title: 'خدمة جديدة', body: '' });

@@ -24,6 +24,25 @@
     "eyebrow": "Selected Work — {{count}}",
     "heading": "أعمال مختارة",
     "intro": "ستة بوسترات من شغلي. دوس على أي واحد تفتح صفحة المشروع وتشوف تفاصيله، أو دوس على العلامة اللي فوق الصورة تكبّرها.",
+    "allLabel": "الكل",
+    "categories": [
+      {
+        "id": "thambnails",
+        "name": "ثامنيلز"
+      },
+      {
+        "id": "teacher-posters",
+        "name": "بوسترات مدرسين"
+      },
+      {
+        "id": "social",
+        "name": "سوشيال ميديا"
+      },
+      {
+        "id": "identity",
+        "name": "هوية بصرية"
+      }
+    ],
     "items": [
       {
         "image": "assets/img/poster-1.jpg",
@@ -34,6 +53,7 @@
         "caption": "بوستر إعلاني · لغة إنجليزية",
         "label": "November Review",
         "id": "poster-1",
+        "cat": "teacher-posters",
         "idea": "Hejznbcsuu",
         "before": "assets/img/uploads/before-1797042622942-484.jpeg",
         "client": "عبدالحميد",
@@ -48,6 +68,7 @@
         "title": "بنية جزيء الـ DNA",
         "caption": "بوستر تعليمي · أحياء",
         "id": "poster-2",
+        "cat": "teacher-posters",
         "idea": "",
         "before": "",
         "client": "",
@@ -62,6 +83,7 @@
         "title": "مراجعة علي مقاسك",
         "caption": "بوستر إعلاني · لغة إنجليزية",
         "id": "poster-3",
+        "cat": "teacher-posters",
         "idea": "",
         "before": "",
         "client": "",
@@ -76,6 +98,7 @@
         "title": "اللعبة الكبيرة",
         "caption": "بوستر ترويجي · كيمياء ٢ ثانوي",
         "id": "poster-4",
+        "cat": "teacher-posters",
         "idea": "",
         "before": "",
         "client": "",
@@ -90,6 +113,7 @@
         "title": "طريقة مذاكرة الكيمياء",
         "caption": "بوستر + مواعيد حجز · كيمياء",
         "id": "poster-5",
+        "cat": "teacher-posters",
         "idea": "",
         "before": "",
         "client": "",
@@ -104,6 +128,7 @@
         "title": "ورشة الباب الأول",
         "caption": "بوستر إعلاني · كيمياء ٣ ثانوي",
         "id": "poster-6",
+        "cat": "teacher-posters",
         "idea": "",
         "before": "",
         "client": "",

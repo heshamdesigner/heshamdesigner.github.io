@@ -662,6 +662,64 @@
     }
   }
 
+  /* ---------- works filter (the category bar above the grid) ---------- */
+  (function () {
+    var bar = document.getElementById('worksFilters');
+    var colsBox = document.getElementById('worksCols');
+    if (!bar || !colsBox) return;
+    var cols = [].slice.call(colsBox.querySelectorAll('.works__col'));
+    var figures = [].slice.call(colsBox.querySelectorAll('.work'));
+    if (cols.length < 2 || !figures.length) return;
+
+    var buttons = [].slice.call(bar.querySelectorAll('.works__filter'));
+    var empty = document.getElementById('worksEmpty');
+    var current = '*';
+
+    function apply(cat) {
+      current = cat;
+      var shown = [], hidden = [];
+      figures.forEach(function (f) {
+        var hit = cat === '*' || (f.getAttribute('data-cat') || '') === cat;
+        (hit ? shown : hidden).push(f);
+      });
+
+      buttons.forEach(function (b) {
+        var on = b.getAttribute('data-cat') === cat;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      /* the two columns stay balanced: every visible poster goes back in turn */
+      shown.forEach(function (f, i) {
+        f.classList.remove('is-out');
+        f.classList.add('is-in');            /* whatever is shown has already been revealed */
+        f.style.setProperty('--n', i + 1);
+        f.style.setProperty('--i', i);
+        cols[i % 2].appendChild(f);
+      });
+      hidden.forEach(function (f) { f.classList.add('is-out'); });
+
+      if (empty) empty.hidden = shown.length > 0;
+
+      /* re-run the entrance so a filter reads as a change, not a jump */
+      colsBox.classList.remove('is-filtering');
+      void colsBox.offsetWidth;
+      colsBox.classList.add('is-filtering');
+
+      diag.filter = { cat: cat, shown: shown.length, hidden: hidden.length };
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cat = b.getAttribute('data-cat') || '*';
+        if (cat === current) return;
+        apply(cat);
+      });
+    });
+
+    diag.filter = { cat: '*', shown: figures.length, hidden: 0 };
+  })();
+
   /* ---------- year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());

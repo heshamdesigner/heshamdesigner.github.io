@@ -197,10 +197,19 @@ html.no-loader .loader{display:none}
         <p>ستة بوسترات من شغلي. دوس على أي واحد تفتح صفحة المشروع وتشوف تفاصيله، أو دوس على العلامة اللي فوق الصورة تكبّرها.</p>
       </div>
 
-      <div class="works__cols">
+      
+      <div class="works__filters" id="worksFilters" role="group" aria-label="تصنيفات الأعمال">
+        <button class="works__filter is-active" type="button" data-cat="*" aria-pressed="true">الكل</button>
+        <button class="works__filter" type="button" data-cat="thambnails" aria-pressed="false">ثامنيلز</button>
+        <button class="works__filter" type="button" data-cat="teacher-posters" aria-pressed="false">بوسترات مدرسين</button>
+        <button class="works__filter" type="button" data-cat="social" aria-pressed="false">سوشيال ميديا</button>
+        <button class="works__filter" type="button" data-cat="identity" aria-pressed="false">هوية بصرية</button>
+      </div>
+      <p class="works__empty" id="worksEmpty" hidden>مفيش شغل في التصنيف ده لسه.</p>
+      <div class="works__cols" id="worksCols">
         <div class="works__col">
 
-        <figure class="work reveal" style="--n:1" data-d="1">
+        <figure class="work reveal" style="--n:1" data-d="1" data-cat="teacher-posters">
           <div class="work__media">
           <a class="work__btn" href="project.html?p=poster-1" aria-label="افتح صفحة مشروع مراجعة شهر نوفمبر">
             <img src="assets/img/poster-1.jpg" width="4160" height="2340" alt="بوستر «مراجعة شهر نوفمبر» — تصميم إعلاني لمراجعة لغة إنجليزية" loading="lazy" decoding="async">
@@ -216,7 +225,7 @@ html.no-loader .loader{display:none}
           </figcaption>
         </figure>
 
-        <figure class="work reveal" style="--n:3" data-d="1">
+        <figure class="work reveal" style="--n:3" data-d="1" data-cat="teacher-posters">
           <div class="work__media">
           <a class="work__btn" href="project.html?p=poster-3" aria-label="افتح صفحة مشروع مراجعة علي مقاسك">
             <img src="assets/img/poster-3.jpg" width="4160" height="2340" alt="بوستر «مراجعة علي مقاسك» — تصميم إعلاني لمراجعة لغة إنجليزية" loading="lazy" decoding="async">
@@ -232,7 +241,7 @@ html.no-loader .loader{display:none}
           </figcaption>
         </figure>
 
-        <figure class="work reveal" style="--n:5" data-d="1">
+        <figure class="work reveal" style="--n:5" data-d="1" data-cat="teacher-posters">
           <div class="work__media">
           <a class="work__btn" href="project.html?p=poster-5" aria-label="افتح صفحة مشروع طريقة مذاكرة الكيمياء">
             <img src="assets/img/poster-5.jpg" width="1080" height="1350" alt="بوستر «طريقة مذاكرة الكيمياء» — تصميم إعلاني فيه مواعيد الحجز" loading="lazy" decoding="async">
@@ -251,7 +260,7 @@ html.no-loader .loader{display:none}
         </div>
         <div class="works__col">
 
-        <figure class="work reveal" style="--n:2" data-d="2">
+        <figure class="work reveal" style="--n:2" data-d="2" data-cat="teacher-posters">
           <div class="work__media">
           <a class="work__btn" href="project.html?p=poster-2" aria-label="افتح صفحة مشروع بنية جزيء الـ DNA">
             <img src="assets/img/poster-2.jpg" width="1600" height="1600" alt="بوستر «بنية جزيء الـ DNA» — تصميم تعليمي لمادة الأحياء" loading="lazy" decoding="async">
@@ -267,7 +276,7 @@ html.no-loader .loader{display:none}
           </figcaption>
         </figure>
 
-        <figure class="work reveal" style="--n:4" data-d="2">
+        <figure class="work reveal" style="--n:4" data-d="2" data-cat="teacher-posters">
           <div class="work__media">
           <a class="work__btn" href="project.html?p=poster-4" aria-label="افتح صفحة مشروع اللعبة الكبيرة">
             <img src="assets/img/poster-4.jpg" width="1600" height="1600" alt="بوستر «اللعبة الكبيرة» — تصميم ترويجي لمادة الكيمياء للصف الثاني الثانوي" loading="lazy" decoding="async">
@@ -283,7 +292,7 @@ html.no-loader .loader{display:none}
           </figcaption>
         </figure>
 
-        <figure class="work reveal" style="--n:6" data-d="2">
+        <figure class="work reveal" style="--n:6" data-d="2" data-cat="teacher-posters">
           <div class="work__media">
           <a class="work__btn" href="project.html?p=poster-6" aria-label="افتح صفحة مشروع ورشة الباب الأول">
             <img src="assets/img/poster-6.jpg" width="4160" height="2340" alt="بوستر «ورشة الباب الأول» — تصميم إعلاني لمادة الكيمياء للصف الثالث الثانوي" loading="lazy" decoding="async">
