@@ -198,7 +198,7 @@ html.ready .hero__tilt .hero__title .w{transform:none}
 .hero__card-cap{display:flex;align-items:center;gap:8px;padding-block-start:12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);direction:ltr;white-space:nowrap;overflow:hidden}
 .hero__card-cap span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hero__card-cap i{flex:1 1 10px;min-width:10px;height:1px;background:var(--line-2)}
-.hero__card-cap .accent{flex:0 0 auto}
+.hero__card-cap .accent{flex:0 0 auto;overflow:visible;text-overflow:clip}
 .hero__card-cap .accent{color:var(--purple-3)}
 .hero__card-cap b{color:#fff}
 
