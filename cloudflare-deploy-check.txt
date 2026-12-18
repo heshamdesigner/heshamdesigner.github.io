@@ -1,1 +1,0 @@
-cloudflare pages auto-deploy check
