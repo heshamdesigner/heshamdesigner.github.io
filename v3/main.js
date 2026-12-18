@@ -121,6 +121,16 @@
   var grid = document.getElementById('grid3d');
   var PAIRS = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [0, 2], [3, 5]];
 
+  function edgePoint(rect, cx, cy, tx, ty) {
+    var dx = tx - cx, dy = ty - cy;
+    if (!dx && !dy) return { x: cx, y: cy };
+    var hw = rect.width / 2, hh = rect.height / 2;
+    var sx = dx ? hw / Math.abs(dx) : Infinity;
+    var sy = dy ? hh / Math.abs(dy) : Infinity;
+    var s = Math.min(sx, sy);
+    return { x: Math.round(cx + dx * s), y: Math.round(cy + dy * s) };
+  }
+
   function drawLines() {
     if (!svg || !grid) return;
     if (lite) { svg.innerHTML = ''; return; }
@@ -131,22 +141,22 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('width', W);
     svg.setAttribute('height', H);
-    var pts = nodes.map(function (n) {
+    var boxes = nodes.map(function (n) {
       var r = n.getBoundingClientRect();
-      return {
-        x: Math.round(r.left - gr.left + r.width / 2),
-        y: Math.round(r.top - gr.top + r.height / 2)
-      };
+      return { l: r.left - gr.left, t: r.top - gr.top, w: r.width, h: r.height,
+               cx: r.left - gr.left + r.width / 2, cy: r.top - gr.top + r.height / 2 };
     });
     var out = [];
     PAIRS.forEach(function (p) {
-      var a = pts[p[0]], b = pts[p[1]];
+      var a = boxes[p[0]], b = boxes[p[1]];
       if (!a || !b) return;
-      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      var bend = Math.min(90, Math.abs(a.x - b.x) * 0.18);
-      out.push('<path d="M' + a.x + ' ' + a.y + ' Q' + (mx + bend) + ' ' + my + ' ' + b.x + ' ' + b.y + '"/>');
+      var from = edgePoint(a, a.cx, a.cy, b.cx, b.cy);
+      var to = edgePoint(b, b.cx, b.cy, a.cx, a.cy);
+      var mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2;
+      var bend = Math.min(70, Math.abs(from.x - to.x) * 0.16);
+      out.push('<path d="M' + from.x + ' ' + from.y + ' Q' + (mx + bend) + ' ' + my + ' ' + to.x + ' ' + to.y + '"/>');
     });
-    pts.forEach(function (p) { out.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="2.5"/>'); });
+    boxes.forEach(function (b) { out.push('<circle cx="' + Math.round(b.cx) + '" cy="' + Math.round(b.cy) + '" r="0"/>'); });
     svg.innerHTML = out.join('');
     diag.lines = PAIRS.length;
   }

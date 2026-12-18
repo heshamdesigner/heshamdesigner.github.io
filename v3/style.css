@@ -154,7 +154,7 @@ main{position:relative;z-index:1}
   -webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:none;filter:drop-shadow(2px 3px 0 rgba(76,29,149,.5));
 }
-html.ready .hero__title .w{transform:none}
+html.ready .hero__tilt .hero__title .w{transform:none}
 
 .hero__lead{margin-block-start:22px;max-width:44ch;color:var(--muted);font-size:clamp(15px,1.5vw,18px)}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:26px}
@@ -195,7 +195,7 @@ html.ready .hero__title .w{transform:none}
 .hero__card-glow{position:absolute;inset:6% 4% -6% 4%;border-radius:30px;background:radial-gradient(60% 60% at 50% 40%,var(--glow),transparent 72%);filter:blur(34px);z-index:-1}
 .hero__shot{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.6)}
 .hero__shot img{width:100%;height:auto;aspect-ratio:auto}
-.hero__card-cap{display:flex;align-items:center;gap:10px;padding-block-start:12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);direction:ltr;white-space:nowrap;overflow:hidden}
+.hero__card-cap{display:flex;align-items:center;gap:8px;padding-block-start:12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);direction:ltr;white-space:nowrap;overflow:hidden}
 .hero__card-cap span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hero__card-cap i{flex:1;height:1px;background:var(--line-2)}
 .hero__card-cap .accent{color:var(--purple-3)}
@@ -252,7 +252,7 @@ html.js .in .rule{transform:scaleX(1)}
 /* ---------- works: connected 3d grid ---------- */
 .grid3d{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.6vw,38px);perspective:1400px}
 .grid3d__lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-.grid3d__lines path{fill:none;stroke:rgba(167,139,250,.34);stroke-width:1;stroke-dasharray:2 7;stroke-linecap:round;
+.grid3d__lines path{fill:none;stroke:rgba(167,139,250,.45);stroke-width:1;stroke-dasharray:2 7;stroke-linecap:round;
   animation:dash 30s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-180}}
 .grid3d__lines circle{fill:var(--purple-2);opacity:.85}
@@ -271,12 +271,19 @@ html.js .in .rule{transform:scaleX(1)}
 .node__glow{position:absolute;inset:8% 6% -4% 6%;border-radius:26px;background:radial-gradient(58% 58% at 50% 45%,var(--glow),transparent 72%);filter:blur(30px);opacity:.55;z-index:-1;transition:opacity .4s ease}
 .node__link{display:block;border-radius:20px}
 .node__media{
+  --ry:0deg;--rx:0deg;
   position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;
   border:1px solid var(--line);
   background:linear-gradient(158deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
   box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+  transform:rotateY(var(--ry)) rotateX(var(--rx));
   transition:transform .45s var(--ease),box-shadow .45s ease,border-color .45s ease;
 }
+.node--2 .node__media{--ry:-6deg;--rx:1.5deg}
+.node--3 .node__media{--ry:4deg}
+.node--4 .node__media{--ry:-4deg;--rx:-1deg}
+.node--5 .node__media{--ry:3deg}
+.node--6 .node__media{--ry:-3deg;--rx:1deg}
 .node__media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s ease;filter:saturate(.95)}
 .node--2 .node__media,.node--4 .node__media{aspect-ratio:1/1}
 .node--5 .node__media{aspect-ratio:4/5}
@@ -296,7 +303,7 @@ html.js .in .rule{transform:scaleX(1)}
 .node__body{padding-block-start:14px;display:flex;flex-direction:column;gap:3px}
 .node__body h3{font-size:clamp(15px,1.5vw,19px);font-weight:700}
 .node__body p{font-size:12.5px;color:var(--muted)}
-.node:hover .node__media{transform:translateY(-6px);border-color:rgba(167,139,250,.5);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(167,139,250,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.node:hover .node__media{transform:rotateY(var(--ry)) rotateX(var(--rx)) translateY(-8px);border-color:rgba(167,139,250,.5);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(167,139,250,.28),inset 0 1px 0 rgba(255,255,255,.18)}
 .node:hover .node__media img{transform:scale(1.04);filter:saturate(1.08)}
 .node:hover .node__glow{opacity:.85}
 
