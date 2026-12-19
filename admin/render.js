@@ -117,27 +117,20 @@
     return out + '          ';
   }
 
-  function socialBlock(entries, phone) {
+  function socialBlock(entries) {
     if (!social || !Array.isArray(entries)) return '';
-    var temporary = false;
-    var allWhatsapp = true;
-    var whatsapp = waUrl(phone, '');
     var links = entries.map(function (entry) {
       if (!entry || !social.has(entry.icon)) return '';
       var href = social.href(entry.icon, entry.url);
       if (!href) return '';
-      var viaWhatsapp = entry.icon !== 'whatsapp' && href === whatsapp;
-      if (viaWhatsapp) temporary = true;
-      if (href !== whatsapp) allWhatsapp = false;
-      var title = esc(social.label(entry.icon) + (viaWhatsapp ? ' (واتساب مؤقتًا)' : ''));
+      var title = esc(social.label(entry.icon));
       return '              <a class="contact-social" href="' + esc(href) +
         '" target="_blank" rel="noopener noreferrer" aria-label="' + title + '" title="' + title + '">' +
         social.svg(entry.icon) + '</a>\n';
     }).join('');
     if (!links) return '';
     return '          <div class="contact-social__group" role="group" aria-labelledby="socialLabel">\n' +
-      '            <span class="contact-social__label" id="socialLabel">تواصل كمان على' +
-      (temporary ? ' <small>' + (allWhatsapp ? 'الأيقونات بتفتح واتساب مؤقتًا' : 'بعض الروابط بتفتح واتساب مؤقتًا') + '</small>' : '') + '</span>\n' +
+      '            <span class="contact-social__label" id="socialLabel">تواصل كمان على</span>\n' +
       '            <div class="contact-social__links">\n' + links + '            </div>\n          </div>\n';
   }
 
@@ -145,7 +138,7 @@
     var c = content;
     var works = (c.works && c.works.items) || [];
     var hero = works[0] || {};
-    var socialLinks = socialBlock(c.contact.socialLinks, c.contact.phoneDigits);
+    var socialLinks = socialBlock(c.contact.socialLinks);
     var values = {
       TITLE: esc(c.site.title),
       DESCRIPTION: esc(c.site.description),

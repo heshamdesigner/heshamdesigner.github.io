@@ -21,5 +21,4 @@
   .social-admin__actions{grid-column:2;justify-content:flex-end}
 }
 @media(prefers-reduced-motion:reduce){.contact-social{transition:none}}
-.contact-social__label small{display:inline-block;margin-inline-start:8px;color:var(--muted);font-size:11px;font-weight:400}
 .social-admin__fields select[aria-invalid="true"]{border-color:var(--red)}
