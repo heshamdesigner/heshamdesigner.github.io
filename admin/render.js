@@ -3,6 +3,8 @@
 (function (root) {
   'use strict';
 
+  var social = root.SiteSocial || (typeof module !== 'undefined' && module.exports ? require('./social.js') : null);
+
   function esc(v) {
     return String(v == null ? '' : v)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -115,10 +117,35 @@
     return out + '          ';
   }
 
+  function socialBlock(entries, phone) {
+    if (!social || !Array.isArray(entries)) return '';
+    var temporary = false;
+    var allWhatsapp = true;
+    var whatsapp = waUrl(phone, '');
+    var links = entries.map(function (entry) {
+      if (!entry || !social.has(entry.icon)) return '';
+      var href = social.href(entry.icon, entry.url);
+      if (!href) return '';
+      var viaWhatsapp = entry.icon !== 'whatsapp' && href === whatsapp;
+      if (viaWhatsapp) temporary = true;
+      if (href !== whatsapp) allWhatsapp = false;
+      var title = esc(social.label(entry.icon) + (viaWhatsapp ? ' (واتساب مؤقتًا)' : ''));
+      return '              <a class="contact-social" href="' + esc(href) +
+        '" target="_blank" rel="noopener noreferrer" aria-label="' + title + '" title="' + title + '">' +
+        social.svg(entry.icon) + '</a>\n';
+    }).join('');
+    if (!links) return '';
+    return '          <div class="contact-social__group" role="group" aria-labelledby="socialLabel">\n' +
+      '            <span class="contact-social__label" id="socialLabel">تواصل كمان على' +
+      (temporary ? ' <small>' + (allWhatsapp ? 'الأيقونات بتفتح واتساب مؤقتًا' : 'بعض الروابط بتفتح واتساب مؤقتًا') + '</small>' : '') + '</span>\n' +
+      '            <div class="contact-social__links">\n' + links + '            </div>\n          </div>\n';
+  }
+
   function render(content, template) {
     var c = content;
     var works = (c.works && c.works.items) || [];
     var hero = works[0] || {};
+    var socialLinks = socialBlock(c.contact.socialLinks, c.contact.phoneDigits);
     var values = {
       TITLE: esc(c.site.title),
       DESCRIPTION: esc(c.site.description),
@@ -156,6 +183,8 @@
       CONTACT_LEAD: esc(c.contact.lead),
       PHONE_DISPLAY: esc(c.contact.phoneDisplay),
       PHONE_DIGITS: String(c.contact.phoneDigits).replace(/\D/g, ''),
+      SOCIAL_LINKS: socialLinks,
+      SOCIAL_STYLES: socialLinks ? '<link rel="stylesheet" href="admin/social.css">\n' : '',
       WA_URL: esc(waUrl(c.contact.phoneDigits, c.contact.whatsappMessage)),
       FOOTER_NAME: esc(c.footer.name),
       FOOTER_ROLE: esc(c.footer.role)

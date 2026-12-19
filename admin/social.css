@@ -1,0 +1,25 @@
+/* Shared icon sizing, with each UI using its own color palette variables. */
+.contact-social,.social-admin__preview{color:var(--red);background:rgba(255,47,47,.08);border:1px solid rgba(255,47,47,.30);border-radius:12px}
+.contact-social__group{display:flex;flex-direction:column;gap:11px;width:100%;max-width:100%;margin-top:2px}
+.contact-social__label{color:var(--muted);font-size:13px;font-weight:600}
+.contact-social__links{display:flex;flex-wrap:wrap;gap:9px;max-width:min(100%, 541px)}
+.contact-social,.social-admin__preview{display:inline-grid;place-items:center;flex:0 0 46px;width:46px;height:46px}
+.contact-social{transition:background-color .2s,border-color .2s,color .2s}
+.contact-social:hover,.contact-social:focus-visible{color:#fff;background:var(--red);border-color:var(--red)}
+.contact-social:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.social-admin__row{margin-bottom:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center}
+.social-admin__fields{display:grid;grid-template-columns:minmax(125px,.7fr) minmax(0,1.7fr);gap:10px}
+.social-admin__fields .field{margin:0;min-width:0}
+.social-admin__fields input[aria-invalid="true"]{border-color:var(--red)}
+.social-admin__actions{display:flex;flex-wrap:wrap;gap:6px}
+#addSocial{margin-bottom:12px}
+.social-admin__empty{margin:0}
+@media(max-width:620px){
+  .social-admin__row{grid-template-columns:46px minmax(0,1fr);align-items:start}
+  .social-admin__preview{margin-top:20px}
+  .social-admin__fields{grid-template-columns:minmax(0,1fr)}
+  .social-admin__actions{grid-column:2;justify-content:flex-end}
+}
+@media(prefers-reduced-motion:reduce){.contact-social{transition:none}}
+.contact-social__label small{display:inline-block;margin-inline-start:8px;color:var(--muted);font-size:11px;font-weight:400}
+.social-admin__fields select[aria-invalid="true"]{border-color:var(--red)}

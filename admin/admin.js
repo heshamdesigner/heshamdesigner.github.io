@@ -258,6 +258,7 @@
     renderServices();
     renderParas();
     renderTools();
+    renderSocial();
     touch();
   }
 
@@ -678,6 +679,104 @@
     });
   }
 
+  /* ---------------- contact links ---------------- */
+  function socialList() {
+    return Array.isArray(state.content.contact.socialLinks) ? state.content.contact.socialLinks : [];
+  }
+
+  function renderSocial() {
+    var list = socialList();
+    var box = $('#socialList');
+    var catalog = window.SiteSocial;
+    box.replaceChildren();
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'card__hint social-admin__empty';
+      empty.textContent = 'مفيش روابط إضافية لسه. دوس «ضيف لينك» عشان تبدأ.';
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (entry, i) {
+      var row = document.createElement('div');
+      row.className = 'social-admin__row';
+      var preview = document.createElement('span');
+      preview.className = 'social-admin__preview';
+      preview.setAttribute('aria-hidden', 'true');
+
+      var fields = document.createElement('div'); fields.className = 'social-admin__fields';
+      var iconField = document.createElement('label'); iconField.className = 'field';
+      var iconLabel = document.createElement('span'); iconLabel.textContent = 'الأيقونة';
+      var select = document.createElement('select');
+      catalog.keys.forEach(function (key) {
+        var option = document.createElement('option');
+        option.value = key; option.textContent = catalog.label(key); select.appendChild(option);
+      });
+      select.value = catalog.has(entry.icon) ? entry.icon : '';
+      iconField.append(iconLabel, select);
+
+      var urlField = document.createElement('label'); urlField.className = 'field';
+      var urlLabel = document.createElement('span'); urlLabel.textContent = 'الرابط';
+      var url = document.createElement('input');
+      url.type = 'text'; url.dir = 'ltr'; url.autocomplete = 'off';
+      url.autocapitalize = 'none'; url.spellcheck = false;
+      url.value = entry.url || '';
+      urlField.append(urlLabel, url);
+      fields.append(iconField, urlField);
+
+      function refreshPreview() {
+        var email = entry.icon === 'email' || entry.icon === 'gmail';
+        url.placeholder = email ? 'name@example.com' : 'https://example.com/profile';
+        url.inputMode = email ? 'email' : 'url';
+        if (preview.dataset.icon !== entry.icon) {
+          preview.innerHTML = catalog.svg(entry.icon); preview.dataset.icon = entry.icon;
+        }
+        var invalid = !!url.value && !catalog.href(entry.icon, url.value);
+        url.setAttribute('aria-invalid', String(invalid));
+        url.setCustomValidity(invalid ? 'اكتب رابط يبدأ بـ https:// أو http://، أو عنوان بريد لو مختار أيقونة بريد.' : '');
+        var name = catalog.label(entry.icon) || String(i + 1);
+        select.setAttribute('aria-label', 'الأيقونة: ' + name);
+        url.setAttribute('aria-label', 'الرابط: ' + name);
+        actions.querySelectorAll('button').forEach(function (btn) {
+          btn.setAttribute('aria-label', btn.title + ': ' + name);
+        });
+      }
+      url.oninput = function () { entry.url = url.value; refreshPreview(); touch(); };
+      select.onchange = function () { entry.icon = select.value; refreshPreview(); touch(); };
+
+      var actions = document.createElement('div'); actions.className = 'social-admin__actions';
+      var name = catalog.label(entry.icon) || String(i + 1);
+      function button(text, label, handler, disabled, danger) {
+        var btn = iconBtn(text, label, handler, disabled, danger);
+        btn.setAttribute('aria-label', label + ': ' + name);
+        return btn;
+      }
+      function move(dir) {
+        var target = i + dir;
+        if (target < 0 || target >= list.length) return;
+        list.splice(i, 1); list.splice(target, 0, entry);
+        renderSocial(); touch();
+        var targetRow = box.children[target];
+        var nextButton = targetRow.querySelectorAll('button')[dir < 0 ? 0 : 1];
+        (nextButton.disabled ? targetRow.querySelector('select') : nextButton).focus();
+      }
+      actions.append(
+        button('↑', 'طلّع اللينك فوق', function () { move(-1); }, i === 0),
+        button('↓', 'نزّل اللينك تحت', function () { move(1); }, i === list.length - 1),
+        button('🗑', 'احذف اللينك', function () {
+          var selected = catalog.label(entry.icon) || String(i + 1);
+          if (entry.url && !confirm('تحذف لينك «' + selected + '»؟')) return;
+          list.splice(i, 1);
+          renderSocial(); touch();
+          var nextRow = box.children[Math.min(i, list.length - 1)];
+          (nextRow ? nextRow.querySelector('select') : $('#addSocial')).focus();
+        }, false, true)
+      );
+      refreshPreview();
+      row.append(preview, fields, actions);
+      box.appendChild(row);
+    });
+  }
+
   /* ---------------- save ---------------- */
   function validate() {
     var c = state.content;
@@ -688,6 +787,19 @@
     var noName = cats.filter(function (x) { return !String(x.name || '').trim(); });
     if (noName.length) return 'فيه تصنيف من غير اسم. اكتب اسمه أو امسحه الأول.';
     if (!/^\d{8,15}$/.test(String(c.contact.phoneDigits).replace(/\D/g, ''))) return 'رقم التليفون لازم يكون أرقام بس بالكود الدولي، مثال 201121210304.';
+    var links = socialList();
+    var catalog = window.SiteSocial;
+    for (var i = 0; i < links.length; i++) {
+      if (!catalog.href(links[i].icon, links[i].url)) {
+        var row = $('#socialList').children[i];
+        if (row) {
+          var field = row.querySelector(catalog.has(links[i].icon) ? 'input' : 'select');
+          field.setAttribute('aria-invalid', 'true');
+          field.focus();
+        }
+        return 'راجع رابط التواصل رقم ' + (i + 1) + ': اختار أيقونة واكتب رابط كامل يبدأ بـ https://، أو عنوان بريد لأيقونة البريد.';
+      }
+    }
     return null;
   }
 
@@ -807,6 +919,12 @@
     $('#reload').onclick = function () {
       if (JSON.stringify(state.content) !== state.snapshot && !confirm('هترجع لآخر نسخة محفوظة وتضيع التعديلات اللي معملتهاش. تمام؟')) return;
       loadAll().then(function () { renderForm(); clearMsg($('#appMsg')); });
+    };
+    $('#addSocial').onclick = function () {
+      if (!Array.isArray(state.content.contact.socialLinks)) state.content.contact.socialLinks = [];
+      state.content.contact.socialLinks.push({ icon: 'facebook', url: '' });
+      renderSocial(); touch();
+      $('#socialList').lastElementChild.querySelector('select').focus();
     };
     $('#addMarquee').onclick = function () { state.content.marquee.push('كلمة جديدة'); renderMarquee(); touch(); };
     $('#addWork').onclick = function () {
